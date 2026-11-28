@@ -19,7 +19,7 @@ FTW is a local-first energy management system. The FTW Cloud MCP server supplies
 
 If a user wants to **install, start, configure, migrate or commission FTW**, route to the **`ftw-setup-guide`** skill and its source-backed install runbook. **Do not call `homes_list` before answering installation questions when the user has no connected FTW home.** A missing connection does not block guidance for a new installation.
 
-The official product website is https://ftw.sourceful.energy/ and the base FTW Cloud MCP resource is `https://cloud.ftw.energy/mcp`. Use this plugin's configured public profile; do not switch to a private connection to obtain more tools. The website is not the MCP API. Setup guidance works without FTW access; telemetry and actions require an owner-authorized connection.
+The official product website is https://ftw.energy/ and the base FTW Cloud MCP resource is `https://cloud.ftw.energy/mcp`. Use this plugin's configured public profile; do not switch to a private connection to obtain more tools. The website is not the MCP API. Setup guidance works without FTW access; telemetry and actions require an owner-authorized connection.
 
 ## Core workflow
 

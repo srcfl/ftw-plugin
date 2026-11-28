@@ -1,12 +1,12 @@
 # FTW plugin
 
-[FTW](https://ftw.sourceful.energy) is Sourceful's open-source home energy software. You run it
-yourself, on a Raspberry Pi or another Linux computer at home, and it reads your meter, solar,
-battery and EV charger, keeps the history and plans when to charge and discharge. The source is at
-[srcfl/ftw](https://github.com/srcfl/ftw).
+[FTW](https://ftw.energy) is Sourceful's open-source home energy software. You run it yourself,
+in Home Assistant or on a 64-bit Linux computer such as a Raspberry Pi. It reads your meter,
+solar, battery and EV charger, keeps the history and plans when to charge and discharge. The
+source is at [srcfl/ftw](https://github.com/srcfl/ftw).
 
-This plugin connects an AI assistant to FTW: Grok Bot, Cursor, Claude, Claude Code, ChatGPT and
-Codex. It helps you install and set up FTW, explains your home's energy flow, plans, history and
+This plugin connects an AI assistant to FTW: ChatGPT, Codex, Claude, Claude Code, Grok, Grok Bot
+and Cursor. It helps you install and set up FTW, explains your home's energy flow, plans, history and
 equipment health, and, only with your approval in FTW, runs short, bounded EV charging.
 
 ## What it holds
@@ -19,7 +19,7 @@ equipment health, and, only with your approval in FTW, runs short, bounded EV ch
     connected.
   - `ftw-energy-assistant`: read live energy, plans, history and health; diagnose problems;
     bounded charging and owner-approved goal requests; and the safety limits that apply.
-- FTW's logo.
+- FTW's mark, the bolt from the FTW app's icon, in `assets/`.
 
 ## How access works
 
@@ -38,20 +38,23 @@ assistant opens FTW Cloud's sign-in page; you then approve the assistant in FTW.
 | Assistant | How |
 |---|---|
 | Grok Bot | Ask Grok Bot to connect FTW at the address above, then approve the connect card. Once FTW is in the marketplace, install it from there. |
+| Grok (grok.com and the apps) | grok.com/connectors → New Connector → Custom, with the address above. |
 | Cursor | From the Cursor Marketplace once listed. Until then, copy this repository to `~/.cursor/plugins/local/ftw` and reload the window, or add the address as an MCP server. |
 | Claude Code | `/plugin marketplace add srcfl/ftw-plugin`, then `/plugin install ftw@ftw`. Or `claude mcp add --transport http -s user ftw "https://cloud.ftw.energy/mcp?profile=public"` for the server alone. |
-| Claude (web, desktop, mobile) | Settings → Connectors → Add custom connector, with the address above and no client ID. |
+| Claude (web, desktop, mobile) | Install FTW from the directory once Anthropic has listed it. Until then, Customize → Connectors → Add custom connector, with the address above and no client ID. |
 | ChatGPT | Install FTW from the plugin directory once OpenAI has listed it. Until then, add the address as a custom MCP server from the Plugins page (some workspaces need developer mode turned on first). |
 | Codex | `codex plugin marketplace add srcfl/ftw-plugin`, then `codex plugin add ftw@ftw` (or `/plugins` inside Codex). Or `codex mcp add ftw --url "https://cloud.ftw.energy/mcp?profile=public"`, then `codex mcp login ftw`. |
 
 ## Network and data
 
-The plugin talks only to `https://cloud.ftw.energy`. What FTW Cloud handles and keeps is in the
-[privacy notice](https://ftw.sourceful.energy/privacy#assistants), and the
-[plugin terms](https://ftw.sourceful.energy/plugin-terms) apply. What you let the assistant read
-goes to the company that runs the assistant, under its own privacy policy.
+The plugin talks only to `https://cloud.ftw.energy`. The assistant's requests and your box's
+answers pass through FTW Cloud, which keeps none of them. Assistant access needs FTW Cloud on the
+box; while it is on, FTW Cloud keeps a readable copy of your home's recent readings, and its terms
+include anonymous project statistics. The [privacy notice](https://ftw.energy/privacy#assistants)
+has the details, and the [plugin terms](https://ftw.energy/plugin-terms) apply. What you let the
+assistant read goes to the company that runs the assistant, under its own privacy policy.
 
-Support: support@sourceful.energy or [ftw.sourceful.energy/support](https://ftw.sourceful.energy/support).
+Support: support@sourceful.energy or [ftw.energy/support](https://ftw.energy/support).
 
 ## Files
 
@@ -62,9 +65,12 @@ Support: support@sourceful.energy or [ftw.sourceful.energy/support](https://ftw.
 | `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.mcp.json` | Claude Code, Grok Build |
 | `.agents/plugins/marketplace.json` | Codex marketplace |
 | `skills/` | all of the above |
-| `assets/` | logo (512 px) and icon (96 px) |
-| `openai/` | the ChatGPT package exactly as submitted to OpenAI, see [openai/README.md](openai/README.md) |
-| `scripts/check.py` | checks every manifest; CI runs it on each pull request |
+| `assets/` | the mark: `mark.svg` (source), `logo.png` (512 px) and `icon.png` (96 px) |
+| `openai/` | the ChatGPT package exactly as sent to OpenAI, see [openai/README.md](openai/README.md) |
+| `docs/` | the directory submissions for ChatGPT, Claude and Grok ([SUBMISSION.md](docs/SUBMISSION.md)) and the reviewer guide ([REVIEW.md](docs/REVIEW.md)) |
+| `scripts/check.py` | checks every manifest and image; CI runs it on each pull request |
+| `scripts/build-chatgpt-package.py` | builds the ChatGPT upload ZIP |
+| `scripts/render-mark.py` | draws the PNGs from `assets/mark.svg` with headless Chrome; run by hand |
 
 ## License
 

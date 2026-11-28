@@ -8,6 +8,7 @@ import hashlib
 import json
 import pathlib
 import re
+import struct
 import sys
 import urllib.request
 
@@ -47,6 +48,23 @@ def frontmatter(path):
             k, v = line.split(":", 1)
             out[k.strip()] = v.strip()
     return out
+
+
+def check_png(path):
+    """OpenAI takes square images from 48 to 4096 px and up to 5 MiB; xAI wants a background
+    plate. An RGB PNG has no alpha channel, so its plate is solid to the corners."""
+    data = path.read_bytes()
+    rel = path.relative_to(ROOT)
+    if data[:8] != b"\x89PNG\r\n\x1a\n" or data[12:16] != b"IHDR":
+        fail(f"{rel}: not a PNG")
+        return
+    width, height, _, colour = struct.unpack(">IIBB", data[16:26])
+    if width != height or not 48 <= width <= 4096:
+        fail(f"{rel}: {width} x {height}; must be square, 48 to 4096 px")
+    if colour != 2:
+        fail(f"{rel}: PNG colour type {colour}; must be RGB with no alpha")
+    if len(data) > 5 * 1024 * 1024:
+        fail(f"{rel}: larger than 5 MiB")
 
 
 def check_skills(skills_dir, banned):
@@ -132,6 +150,17 @@ def main():
     for rel in [oa_iface["logo"], oa_iface["composerIcon"]]:
         if not (ROOT / "openai/package" / rel).is_file():
             fail(f"missing file openai/package/{rel}")
+    if not (ROOT / claude.get("icon", "")).is_file():
+        fail(f".claude-plugin/plugin.json: icon {claude.get('icon')!r} is not a file")
+
+    # One mark everywhere: square, opaque PNGs within every directory's limits, the same in
+    # the shared plugin and the ChatGPT package.
+    for p in sorted([*ROOT.glob("assets/*.png"), *ROOT.glob("openai/package/assets/*.png")]):
+        check_png(p)
+    for shared, packaged in [("assets/logo.png", "openai/package/assets/ftw-icon-512.png"),
+                             ("assets/icon.png", "openai/package/assets/ftw-icon-96.png")]:
+        if (ROOT / shared).read_bytes() != (ROOT / packaged).read_bytes():
+            fail(f"{packaged} differs from {shared}; render both with scripts/render-mark.py")
 
     # The ChatGPT package stays byte for byte what OpenAI reviewed.
     pkg = ROOT / "openai/package"

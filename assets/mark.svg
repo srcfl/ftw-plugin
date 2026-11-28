@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- FTW's mark: the bolt of the FTW iPhone app icon (srcfl/ftw-app appleApp/FTW/AppIcon.icon),
+       at the icon's scale of 1.1, in white on the app's ground (#05080F). Full bleed and square:
+       each assistant rounds the corners itself. scripts/render-mark.py renders the PNGs from it. -->
+  <rect width="1024" height="1024" fill="#05080F"/>
+  <path transform="translate(512 512) scale(1.1) translate(-512 -512)" d="M572 192 352 544h148l-48 288 220-352H524z" fill="#FFFFFF"/>
+</svg>

@@ -2,7 +2,7 @@
 
 Authoritative sources (recheck before giving commands):
 
-- https://ftw.sourceful.energy/
+- https://ftw.energy/start
 - https://github.com/srcfl/ftw/blob/master/docs/install.md
 - https://github.com/srcfl/ftw/blob/master/docs/home-assistant-app.md
 - https://github.com/srcfl/ftw/blob/master/docs/before.md
