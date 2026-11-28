@@ -21,7 +21,8 @@ For Home Assistant OS, on amd64 or aarch64, for example a Home Assistant Green. 
 1. Open this link to add the FTW repository to Home Assistant: https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fsrcfl%2Fhome-assistant-addons
    By hand: **Settings → Apps → Install app → ⋮ → Repositories**, add `https://github.com/srcfl/home-assistant-addons`.
 2. Install **FTW (beta)**. Its version starts with `0.`. Home Assistant builds it on the device; the first build can take several minutes.
-3. Choose **Start**, then **Open Web UI**. FTW opens inside Home Assistant.
+3. Turn on **Watchdog**, then choose **Start**. **Start on boot** is on already.
+4. Choose **Open Web UI**. FTW opens inside Home Assistant.
 
 FTW on another computer can still send its values to Home Assistant over MQTT ([ha-integration.md](https://github.com/srcfl/ftw/blob/master/docs/ha-integration.md)).
 
