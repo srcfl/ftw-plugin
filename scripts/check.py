@@ -145,7 +145,7 @@ def main():
     for rel, digest in listed.items():
         p = pkg / rel
         if p.is_file() and hashlib.sha256(p.read_bytes()).hexdigest() != digest:
-            fail(f"openai/package/{rel}: changed since the reviewed 1.3.0 package")
+            fail(f"openai/package/{rel}: differs from openai/SHA256SUMS")
 
     shared = check_skills(ROOT / "skills", r"chatgpt|openai|codex|claude|anthropic|cursor|grok|xai|\.cursor/|\.claude/|\.codex/")
     reviewed = check_skills(pkg / "skills", None)
