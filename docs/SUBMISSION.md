@@ -48,10 +48,11 @@ Cloud, which keeps none of them. The [privacy notice](https://ftw.energy/privacy
 
 ## The mark
 
-One mark everywhere: the bolt from the FTW iPhone app icon (`ftw-app`,
-`appleApp/FTW/AppIcon.icon`: the path in `bolt.svg`, the 1.1 scale and the ground colour from
-`icon.json`), drawn in white on the app's ground, `#05080F`. [`assets/mark.svg`](../assets/mark.svg)
-is the source. `python3 scripts/render-mark.py` draws it with headless Chrome and writes:
+One mark everywhere: the FTW iPhone app icon as the App Store shows it, a gold bolt (`#FFB000`)
+on the app's ground (`#05080F`). The source is `ftw-app`, `appleApp/FTW/AppIcon.icon`: the path
+and colour in `bolt.svg`, the 1.1 scale and the ground in `icon.json`.
+[`assets/mark.svg`](../assets/mark.svg) is our copy. `python3 scripts/render-mark.py` draws it with
+headless Chrome and writes:
 
 | File | Size | Used by |
 |---|---|---|
