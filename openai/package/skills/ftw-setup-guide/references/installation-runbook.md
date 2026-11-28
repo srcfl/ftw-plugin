@@ -3,30 +3,46 @@
 Authoritative sources (recheck before giving commands):
 
 - https://ftw.sourceful.energy/
-- https://github.com/srcfl/ftw/blob/master/docs/native-beta.md
-- https://github.com/srcfl/ftw/blob/master/docs/setup-guide/en.md
-- https://github.com/srcfl/ftw/releases
+- https://github.com/srcfl/ftw/blob/master/docs/install.md
+- https://github.com/srcfl/ftw/blob/master/docs/home-assistant-app.md
+- https://github.com/srcfl/ftw/blob/master/docs/before.md
 - https://github.com/srcfl/ftw/blob/master/docs/ha-integration.md
 
-## First decision: installation vs update vs migration
+## First decision: new install, or FTW has run before
 
-**Fresh Raspberry Pi 4/5 or Debian/Ubuntu x86_64, 64-bit:** Raspberry Pi OS Lite 64-bit, Debian 12/13 or documented supported 64-bit Linux. Reserve the host's address in DHCP, ensure port 8080 is free, and arrange curl, sudo and SSH on the local network. For Pi, help use Raspberry Pi Imager to flash a *new* card, configure SSH, locale and network, and choose a non-`ftw` Linux account.
+Ask whether FTW, of any version, has run in this home before, here or on another computer. If it has, follow [Have you run FTW before?](https://github.com/srcfl/ftw/blob/master/docs/before.md) instead: an FTW that runs is updated, not installed again, and an old FTW 2.x/3.x or 0.130 and older is replaced on a second SD card or another computer, keeping the old one and its backup. Only one FTW may control a home. Docker is for owners who ask for it ([Docker](https://github.com/srcfl/ftw/blob/master/docs/native-beta.md#docker)).
 
-**Old FTW on a Pi:** FTW 2.x/3.x and 0.x through 0.130.x are retired. Preserve old SD card and off-device full backup. Flash and physically swap in a **second** SD card before new install. Do not overwrite data and do not treat a refused native install as a reason to install Docker on the old card. The documented guided migration of settings/history is not ready. Ensure only one Core controls the site, including after restart.
+For a new install there are two supported paths. Pick the one that fits and give only its steps.
 
-**Existing new 0.x native:** Use FTW's supported `ftw update` workflow after checking installed version, backup, data compatibility and current channel. Do not reinstall with `--fresh-host`.
+## Path 1: Home Assistant
 
-**Advanced Docker:** a separately documented alternative, not the next step after a native install fails. Verify old project, Docker updater, persistent volumes and whether MQTT belongs to it; preserve backups and stop competing Core before changes. Docker host networking can behave differently on macOS.
+For Home Assistant OS, on amd64 or aarch64, for example a Home Assistant Green. Home Assistant Container and Core have no apps; use path 2 on another computer.
 
-**Home Assistant:** evaluate current addon support before recommending. A standalone FTW Linux host can integrate over MQTT; verify whether the selected add-on tracks new 0.x or a retired line. Never leave HA and FTW driving the same endpoint independently without explicit ownership policy.
+1. Open this link to add the FTW repository to Home Assistant: https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fsrcfl%2Fhome-assistant-addons
+   By hand: **Settings → Apps → Install app → ⋮ → Repositories**, add `https://github.com/srcfl/home-assistant-addons`.
+2. Install **FTW (beta)**. Its version starts with `0.`. Home Assistant builds it on the device; the first build can take several minutes.
+3. Choose **Start**, then **Open Web UI**. FTW opens inside Home Assistant.
 
-## Fresh native installation
+FTW on another computer can still send its values to Home Assistant over MQTT ([ha-integration.md](https://github.com/srcfl/ftw/blob/master/docs/ha-integration.md)).
 
-1. Open Releases and identify an **exact** publicly published *new-line* 0.x beta tag (>=0.131.0) with Linux release package and matching SHA-256 for the machine. Do not use the `releases/latest` redirect if it points to a retired line.
-2. Show and explain the official installer command from `docs/native-beta.md#install` for the verified tag. Do **not** treat an illustrative `v0.X.Y-beta.N` placeholder as a real command and do not invent a download. Explain that it modifies the host, runs with `sudo`, creates the system service and writes site state; user must review before running.
-3. On the confirmed empty host only, have the owner execute the official native installer with `--fresh-host --tag <verified-tag>` using the exact published script for that tag. Confirm successful download and package checksum verification from installer output. Stop if it refuses existing state or a download is missing.
-4. Open `http://<host-ip>:8080/setup` **on the LAN**, not the Internet. FTW's installer is documented to put releases in `/opt/ftw`, data in `/var/lib/ftw`, and `ftw` CLI in `/usr/local/bin` for current native path. Do not assume arbitrary setups use these paths.
-5. Run read-only checks for runtime/service and correct version (`ftw status` where supported). Confirm reachable setup page and no competing old controller. Proceed to metering and driver setup.
+## Path 2: a 64-bit Linux computer
+
+A Raspberry Pi 3 or newer with Raspberry Pi OS Lite (64-bit), or Debian or Ubuntu on a mini PC or an old laptop. The computer must start with systemd and have port 8080 free. For a new Pi, the [Pi guide](https://github.com/srcfl/ftw/blob/master/docs/setup-guide/en.md) shows each step: flash a new card with Raspberry Pi Imager, turn on SSH, set the network, and choose a Linux user other than `ftw`.
+
+1. Explain that the line changes the computer, uses `sudo` and starts the `ftw` service, so the owner reads it before running it. Then the owner logs in to the computer, over SSH or at its keyboard, and runs:
+
+   ```bash
+   curl -fsSL https://ftw.energy/install.sh | bash -s -- --fresh-host
+   ```
+
+   The installer picks the release and checks the download itself. Do not look up a release tag or build another command.
+2. At the end it prints the addresses to open, for example `http://<host-ip>:8080/setup`. Open one in a browser on the same home network, not over the internet. Reserve the computer's address in the router (a DHCP reservation).
+3. If the installer stops with an error, stop there. Do not suggest another install method. Look the message up in the [error table](https://github.com/srcfl/ftw/blob/master/docs/native-beta.md#if-you-already-got-an-error). If the install was cut short, the installer says to run the same line with `--resume`.
+
+## On the box's first page
+
+- To set up through the assistant: under **Get started**, choose **Set up with ChatGPT or Claude instead**, then **Start assistant setup**. Then follow the guided setup steps in the skill.
+- Or choose **Get started**, finish the guide on the page, and connect the assistant later under **Settings → Access**.
 
 ## Step-by-step dialogue behavior
 
