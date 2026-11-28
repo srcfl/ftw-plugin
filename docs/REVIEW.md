@@ -16,8 +16,8 @@ The reviewer login is sent with the submission. It is not in this repository.
 3. On FTW Cloud's consent page, choose **I have an invitation code**. In the portal, click
    **Create read-only invitation** and paste the code. Each code works once and lasts ten minutes;
    make a new one for each connection.
-4. Finish the connection. It has the four default read scopes (live, plan, history, health) and
-   lasts 90 days.
+4. Finish the connection. It has the four default read scopes (live, plan, history, health). The
+   grant ends 90 days after the code was made.
 
 ## Things to ask
 
@@ -38,8 +38,8 @@ pending until the owner approves it in FTW.
 
 ## Optional: guided setup
 
-The ChatGPT review cases use a separate simulated setup home with no equipment. Its owner grants
-setup and diagnostic access, so an assistant can read, edit and validate the draft, and save and
+The ChatGPT review cases use a separate simulated setup box with no equipment. The portal's
+**Create isolated setup invitation** grants it four reads plus setup and diagnostic access, so an assistant can read, edit and validate the draft, and save and
 restart only after the reviewer confirms. Use it only for setup tests; the energy home stays as it
 is.
 

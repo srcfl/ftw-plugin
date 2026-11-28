@@ -49,8 +49,9 @@ assistant opens FTW Cloud's sign-in page; you then approve the assistant in FTW.
 
 The plugin talks only to `https://cloud.ftw.energy`. The assistant's requests and your box's
 answers pass through FTW Cloud, which keeps none of them. Assistant access needs FTW Cloud on the
-box; while it is on, FTW Cloud keeps a readable copy of your home's recent readings, and its terms
-include anonymous project statistics. The [privacy notice](https://ftw.energy/privacy#assistants)
+box; while it is on, FTW Cloud keeps a readable copy of your home's recent readings in memory (up
+to 48 hours of history, dropped within a day after the box goes quiet), and its terms include
+anonymous project statistics. The [privacy notice](https://ftw.energy/privacy#assistants)
 has the details, and the [plugin terms](https://ftw.energy/plugin-terms) apply. What you let the
 assistant read goes to the company that runs the assistant, under its own privacy policy.
 

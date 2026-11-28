@@ -31,7 +31,8 @@ Use these words in every portal, so FTW reads the same everywhere.
 | Support | support@sourceful.energy, https://ftw.energy/support |
 | License | MIT (this repository); FTW Core keeps its own license |
 | Price | free; no purchases or payments |
-| Reviewer home | https://review.ftw.energy, see [REVIEW.md](REVIEW.md); Fredrik types the login into the secure fields, it is never in git |
+| Reviewer home | https://review.ftw.energy, see [REVIEW.md](REVIEW.md) |
+| Never in git | the reviewer login and the owner's work email; Fredrik types both into the portals at submit |
 
 Example prompts, the same everywhere (ChatGPT takes the first three from the package):
 
@@ -41,10 +42,11 @@ Example prompts, the same everywhere (ChatGPT takes the first three from the pac
 4. Show battery history for the last week.
 5. Is any equipment unhealthy?
 
-What FTW Cloud keeps, in words every listing may use: assistant access needs FTW Cloud on the
-box. While it is on, FTW Cloud keeps a readable copy of the home's recent readings, and its terms
-include anonymous project statistics. Assistant requests and the box's answers pass through FTW
-Cloud, which keeps none of them. The [privacy notice](https://ftw.energy/privacy) is the full text.
+What FTW Cloud keeps, in words every listing may use: assistant access needs FTW Cloud on the box,
+and its terms include anonymous project statistics. FTW Cloud keeps a readable copy in memory while
+it is on (up to 48 h of history, dropped within a day after the box goes quiet), and none of the
+assistant's requests or answers. The company that runs the assistant handles what the tools return
+under its own policy. The [privacy notice](https://ftw.energy/privacy) is the full text.
 
 ## The mark
 
@@ -158,14 +160,16 @@ Sources: [Upload and submit your plugin](https://developers.openai.com/plugins/d
 FTW runs on the owner's own computer, so review uses a simulated home at https://review.ftw.energy. It has no household equipment or data.
 1. Start the FTW connection in ChatGPT. FTW Cloud's consent page opens.
 2. In another tab, sign in at https://review.ftw.energy with the login above.
-3. On the consent page choose "I have an invitation code". In the portal, create the invitation that fits the test case (read-only for the read cases, the simulated charging test for the charging case, the setup home for the setup case) and paste its code. Each code works once, for ten minutes.
-4. The connection opens with the rights of that invitation for 90 days. No email or SMS codes, no MFA, no private network.
+3. On the consent page choose "I have an invitation code". In the portal, create the invitation that fits the test case and paste its code: "Create read-only invitation" for the read cases, "Allow the simulated charging test" for the charging case, "Create isolated setup invitation" for the setup case. Each code works once, for ten minutes.
+4. The connection opens with the rights of that invitation; the grant ends 90 days after the code was made. No email or SMS codes, no MFA, no private network.
 Please do not reseed, reset or reconfigure the simulated homes; other reviewers use them.
 Guide: https://github.com/srcfl/ftw-plugin/blob/main/docs/REVIEW.md
 ```
 
-Before you paste it, open the portal once and check that it offers those three invitations under
-those names; change the words if a button reads differently.
+The button names and the 90-day grant come from the review portal's source (`reviewGrant` and
+`invitation` in its `owner.go`: `ExpiresAtMs` is now + 90 days, `ClaimUntilMs` now + 10 minutes).
+Open the portal once before you paste, to check the live page matches. Its footer still links
+`/chatgpt-terms` on ftw.sourceful.energy; point it at https://ftw.energy/plugin-terms.
 
 ### Private note on submit
 
@@ -243,7 +247,7 @@ https://claude.ai/directory/manage → **Submit new** → **MCP connector** [S1]
 | 4 Use cases | What users need first | see below |
 | 4 Use cases | Reads or writes | both |
 | 5 Company | Name, website | Sourceful Labs AB, https://ftw.energy |
-| 5 Company | Primary contact | Fredrik's work email (as on the xAI form) |
+| 5 Company | Primary contact | [owner's work email, typed at submit] |
 | 6 Authentication | Authentication requirement | Always required |
 | 6 Authentication | Method | OAuth sign-in. Do not enter a client ID or secret: Claude identifies itself with its client ID metadata document, which FTW Cloud supports, and falls back to dynamic registration |
 | 7 Data handling | Underlying API | our own: FTW Cloud and the FTW software on the owner's box, both by Sourceful |
@@ -284,7 +288,7 @@ The seven acknowledgments [S1] and FTW's facts behind each:
 | Financial transactions | none; FTW moves no money and takes no payments |
 | AI media generation | none |
 | Prompt injection | tool descriptions say what each tool does; read tools mark the box's answer as data, not instructions |
-| Conversation data | FTW Cloud keeps no assistant requests or answers and reads no chat history, memory or files |
+| Conversation data | FTW Cloud keeps a readable copy in memory while it is on (up to 48 h of history, dropped within a day after the box goes quiet), and none of the assistant's requests or answers. It reads no chat history, memory or files |
 | Public documentation | the README here, https://ftw.energy/start#assistant and the privacy and terms pages |
 
 ### 3. Plugin bundle, field by field
@@ -298,9 +302,9 @@ https://claude.ai/directory/manage → **Submit new** → **Plugin bundle** [S6]
 | Source | Plugin path | empty (the plugin is at the root) |
 | Source | Branch or tag | empty, so it follows `main` |
 | Listing details | from `.claude-plugin/plugin.json` and README | name `ftw`, display name FTW, version 1.3.2, the one line, icon `./assets/logo.png`, documentation, support, privacy and terms URLs |
-| Data handling | Reads or stores personal data | reads the home's energy readings through the FTW connector after the owner approves; stores nothing |
+| Data handling | Reads or stores personal data | reads the home's energy readings through the FTW connector after the owner approves. The plugin stores nothing. FTW Cloud keeps a readable copy in memory while it is on (up to 48 h of history, dropped within a day after the box goes quiet), and none of the assistant's requests or answers. Anthropic handles tool output under its own policy. |
 | Data handling | Sends data elsewhere | no; only the declared connector, `cloud.ftw.energy` |
-| Data handling | How long it keeps data | it keeps none |
+| Data handling | How long it keeps data | the plugin keeps none; FTW Cloud's copy as above, gone when FTW Cloud is turned off |
 | Data handling | Meant for people under 18 | no |
 | Compliance | Contact email | support@sourceful.energy |
 | Compliance | Four acknowledgements | Fredrik reads and ticks |
@@ -370,13 +374,14 @@ FTW Cloud accepts any `https` callback, so Grok's sign-in needs no change on our
 
 ### Grok Bot and Cursor form, field by field
 
-The form has no sign-in. Character limits are those the form enforced in October.
+The form has no sign-in. Character limits: not stated on the page. The numbers in brackets are the
+field limits seen in October; keep the answers within them.
 
 | # | Field (limit) | Answer |
 |---|---|---|
 | 1 | First Name * (40) | Fredrik |
 | 2 | Last Name * (40) | Ahlgren |
-| 3 | Work Email * (254) | fredrik@sourceful-labs.com |
+| 3 | Work Email * (254) | [owner's work email, typed at submit] |
 | 4 | Organization Name * (100) | Sourceful Labs AB |
 | 5 | Organization Handle * (40, lowercase, no spaces) | `sourceful` (Fredrik's choice; `srcfl` matches GitHub) |
 | 6 | Website URL (200) | https://ftw.energy |
