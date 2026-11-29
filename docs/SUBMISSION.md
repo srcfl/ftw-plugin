@@ -50,9 +50,9 @@ under its own policy. The [privacy notice](https://ftw.energy/privacy) is the fu
 
 ## The mark
 
-One mark everywhere: the FTW iPhone app icon as the App Store shows it, a gold bolt (`#FFB000`)
-on the app's ground (`#05080F`). The source is `ftw-app`, `appleApp/FTW/AppIcon.icon`: the path
-and colour in `bolt.svg`, the 1.1 scale and the ground in `icon.json`.
+One mark everywhere: Planbandet, the word FTW over a band of the next twelve hours. Gold pills
+show where the battery gives and blue where it stores. It sits on the app's ground (`#05080F`). The
+source is the brand kit's `svg/ftw-icon-bleed.svg`: the square icon, with no rounded corners.
 [`assets/mark.svg`](../assets/mark.svg) is our copy. `python3 scripts/render-mark.py` draws it with
 headless Chrome and writes:
 
@@ -174,7 +174,7 @@ Open the portal once before you paste, to check the live page matches. Its foote
 ### Private note on submit
 
 ```text
-1.3.2 replaces the 1.3.0 package. Changes: new icons (the FTW app's bolt, full-bleed square), links on ftw.energy, terms at https://ftw.energy/plugin-terms (the plugin terms for every assistant), one sentence on what FTW Cloud keeps, and simpler install steps in the setup guide. The MCP server offers the same 27 tools with the same annotations as at the 1.3.0 scan. Reviewer access is unchanged. ZIP sha256: <paste from step 1>.
+1.3.2 replaces the 1.3.0 package. Changes: new icons (FTW's mark, Planbandet, full-bleed square), links on ftw.energy, terms at https://ftw.energy/plugin-terms (the plugin terms for every assistant), one sentence on what FTW Cloud keeps, and simpler install steps in the setup guide. The MCP server offers the same 27 tools with the same annotations as at the 1.3.0 scan. Reviewer access is unchanged. ZIP sha256: <paste from step 1>.
 ```
 
 ## Claude (Anthropic): connector and plugin

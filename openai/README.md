@@ -3,7 +3,7 @@
 `package/` is FTW 1.3.2, waiting for the owner to send it to OpenAI's plugin directory. It replaces
 the 1.3.0 package sent on 3 November 2026 and the unsent 1.3.1. Since 1.3.0 it changes:
 
-- the icons: FTW's mark, the FTW app's bolt, square and full bleed (see
+- the icons: FTW's mark, Planbandet, square and full bleed (see
   [../docs/SUBMISSION.md](../docs/SUBMISSION.md#the-mark));
 - the links: all on ftw.energy, and the terms at https://ftw.energy/plugin-terms, which cover every
   assistant (the old `/chatgpt-terms` page stays online);

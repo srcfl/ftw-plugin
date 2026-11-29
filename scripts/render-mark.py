@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render FTW's mark, assets/mark.svg, to every PNG the plugin ships.
+"""Render FTW's mark, Planbandet (assets/mark.svg, the brand kit's ftw-icon-bleed.svg), to every PNG the plugin ships.
 
 Run from the repository root: python3 scripts/render-mark.py
 Needs Google Chrome or Chromium (set CHROME to its path if it is elsewhere) and Pillow.

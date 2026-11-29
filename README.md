@@ -19,7 +19,7 @@ equipment health, and, only with your approval in FTW, runs short, bounded EV ch
     connected.
   - `ftw-energy-assistant`: read live energy, plans, history and health; diagnose problems;
     bounded charging and owner-approved goal requests; and the safety limits that apply.
-- FTW's mark, the bolt from the FTW app's icon, in `assets/`.
+- FTW's mark, Planbandet (the word FTW over a band of the next twelve hours), in `assets/`.
 
 ## How access works
 
