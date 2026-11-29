@@ -1,13 +1,14 @@
 {
   "name": "ftw",
-  "version": "1.3.1",
+  "displayName": "FTW",
+  "version": "1.3.2",
   "description": "Set up FTW, explain home energy and plans, and check equipment health with owner-approved access.",
   "author": {
     "name": "Sourceful Labs AB",
     "email": "support@sourceful.energy",
-    "url": "https://ftw.sourceful.energy"
+    "url": "https://ftw.energy"
   },
-  "homepage": "https://ftw.sourceful.energy",
+  "homepage": "https://ftw.energy",
   "repository": "https://github.com/srcfl/ftw-plugin",
   "license": "MIT",
   "keywords": [
@@ -19,5 +20,10 @@
     "Raspberry Pi",
     "setup",
     "optimization"
-  ]
+  ],
+  "icon": "./assets/logo.png",
+  "documentationUrl": "https://github.com/srcfl/ftw-plugin#readme",
+  "supportUrl": "https://ftw.energy/support",
+  "privacyPolicyUrl": "https://ftw.energy/privacy",
+  "termsOfServiceUrl": "https://ftw.energy/plugin-terms"
 }
