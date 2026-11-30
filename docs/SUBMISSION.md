@@ -453,8 +453,9 @@ required for all of them.
 - Claude (web, desktop, mobile, Cowork): `https://claude.ai/api/mcp/auth_callback`. Accepted.
   FTW Cloud knows Claude's client metadata document and says so on the consent page.
 - Claude Code and Codex CLI: a loopback address. Accepted.
-- ChatGPT: https callbacks on chatgpt.com. Accepted; the 1.3.0 review used them. ChatGPT registers
-  itself, so the consent page says FTW Cloud has not checked it.
+- ChatGPT: `https://chatgpt.com/connector_platform_oauth_redirect`. Accepted; the 1.3.0 review
+  used it. ChatGPT registers itself. FTW Cloud knows a registration that returns only to that
+  address (srcfl/ftw-cloud#77), so the consent page and the app show it as ChatGPT, verified.
 - Grok on grok.com: accepted, as long as its callback uses https.
 - Grok Bot and Cursor's cloud agents: `https://www.cursor.com/agents/mcp/oauth/callback`. Accepted
   if that is the URI they register.
