@@ -1,7 +1,7 @@
 # ChatGPT and Codex package
 
-`package/` is FTW 1.3.2, waiting for the owner to send it to OpenAI's plugin directory. It replaces
-the 1.3.0 package sent on 3 November 2026 and the unsent 1.3.1. Since 1.3.0 it changes:
+`package/` contains the [published FTW 1.3.2 plugin](https://chatgpt.com/plugins/plugin_asdk_app_6ad607efca7881919ac6f370d834502f).
+It replaced the 1.3.0 package sent on 3 November 2026. Version 1.3.2 changed these items:
 
 - the icons: FTW's mark, Planbandet, square and full bleed (see
   [../docs/SUBMISSION.md](../docs/SUBMISSION.md#the-mark));
@@ -22,5 +22,5 @@ Build the upload ZIP with:
     python3 scripts/build-chatgpt-package.py
 
 Change `package/` only for a new OpenAI submission. Then raise the version and update
-`SHA256SUMS`. The field-by-field answers for the portal are in
-[../docs/SUBMISSION.md](../docs/SUBMISSION.md#chatgpt-openai-send-132).
+`SHA256SUMS`. The 1.3.2 submission record is in
+[../docs/SUBMISSION.md](../docs/SUBMISSION.md#chatgpt-openai-132-submission-record).

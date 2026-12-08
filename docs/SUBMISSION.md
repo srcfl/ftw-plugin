@@ -1,12 +1,13 @@
 # Directory listings: ChatGPT, Claude and Grok
 
 FTW goes into each assistant's official directory the same way: one MCP server, the same two
-skills, the same texts and the same mark. Fredrik decides and signs each submission; nothing in
-this file has been sent. Facts and portal rules were checked on 28 November 2026.
+skills, the same texts and the same mark. Fredrik decides and signs each submission.
+Portal rules were checked on 28 November 2026. The ChatGPT publication status was checked on
+8 December 2026.
 
 | Assistant | Official path | What to send | State |
 |---|---|---|---|
-| ChatGPT and Codex | OpenAI plugin directory, https://platform.openai.com/plugins | `dist/ftw-chatgpt-1.3.2.zip` as a new version of the FTW plugin | 1.3.0 sent 3 Nov 2026; 1.3.2 ready |
+| ChatGPT and Codex | OpenAI plugin directory, https://platform.openai.com/plugins | `dist/ftw-chatgpt-1.3.2.zip` as a new version of the FTW plugin | [1.3.2 published](https://chatgpt.com/plugins/plugin_asdk_app_6ad607efca7881919ac6f370d834502f) |
 | Claude (web, desktop, mobile, Cowork, Claude Code) | Anthropic directory, https://claude.ai/directory/manage | the MCP server as an **MCP connector**, then this repository as a **Plugin bundle**, paired | ready, not sent |
 | Grok Bot and Cursor | xAI's form, https://x.ai/bot/marketplace/submit-a-plugin | this repository | ready, not sent |
 | Grok (grok.com and the Grok apps) | no listing path yet; the xAI form offers "Grok (coming soon)" | tick it on the same form | waits on xAI |
@@ -84,7 +85,12 @@ What each directory asks for, and why the images look the way they do:
 `scripts/check.py` fails if an image is not a square, opaque PNG from 48 to 4096 px, or if the
 package's images differ from the shared ones.
 
-## ChatGPT (OpenAI): send 1.3.2
+## ChatGPT (OpenAI) 1.3.2 submission record
+
+Version 1.3.2 is already public. For server tool changes, open **MCPs** in the existing listing
+and check the latest scan and which tools it lists as published. OpenAI scans daily and the owner
+can select **Rescan** to request a scan now. The steps below record the package submission.
+[OpenAI's server update guide](https://developers.openai.com/plugins/deploy/submission#update-to-your-mcp-server)
 
 1.3.2 replaces 1.3.0 and the unsent 1.3.1. It changes the icons, moves every link to ftw.energy,
 points the terms at https://ftw.energy/plugin-terms (the old `/chatgpt-terms` page says the
