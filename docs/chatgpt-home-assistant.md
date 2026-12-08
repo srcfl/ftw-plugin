@@ -6,8 +6,9 @@ screen inside Home Assistant uses your Home Assistant sign-in.
 
 ## Connect ChatGPT to FTW
 
-Use the FTW plugin if it already shows the tools you need. If the
-plugin cannot check a driver draft, its approved tool list may still be
+Open [FTW in the ChatGPT plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6ad607efca7881919ac6f370d834502f) and use it if
+it shows the tools you need. If it cannot check a driver draft, its
+approved tool list may still be
 older than FTW Cloud's. ChatGPT's plugin directory updates tool lists
 through review. The Home Assistant settings and a private report remain
 available while a tool is missing. [OpenAI's plugin update guide](https://developers.openai.com/plugins/deploy/submission#update-to-your-mcp-server)
