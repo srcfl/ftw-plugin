@@ -32,6 +32,26 @@ Use this path when the owner has installed a box and asks to set it up through t
 
 Read [FTW Cloud and assistant access](references/assistant-connection.md) for grant limits. The public connection has typed setup tools, not SSH or an arbitrary installer API.
 
+## Diagnose a charger through Home Assistant
+
+- On the box, check the selected charger driver and the saved charging point
+  binding before drafting changes. With the setup and diagnostic grant, read
+  `setup_schema`, `setup_status` and the binding in `measurement_diagnostics`.
+  A device the catalogue offers may still need to be added from the signed channel.
+- For the **Charger (Home Assistant MQTT)** driver, check two different topics
+  and **Max current per phase (A)** under **Settings → Devices**. Match the
+  topics to the two Home Assistant automations. Use the actual charger limit
+  and phase count. Check fresh state readings before testing control.
+  [Home Assistant charger and Zappi examples](https://github.com/srcfl/device-drivers/blob/main/docs/home-assistant-charger.md)
+- If the user asks for a Lua draft and `driver_lab` is available, stage it
+  without secrets. The owner reviews the source in **Assistant driver drafts**
+  and chooses the configured MQTT device and state topic before the read-only
+  test. Describe the readings and diagnostics returned by the draft.
+- If the user wants a private report, use `community_case` when it is offered.
+  The owner reviews and sends it from FTW. Offer the
+  [FTW community portal](https://cloud.ftw.energy/community) if the box or tool
+  is unavailable.
+
 ## Configure the home
 
 - Before enabling active control, confirm main fuse rating, phase arrangement, site meter and fresh measurements. Set up the location, tariff/prices and available equipment using the local FTW wizard at `http://<host-ip>:8080/setup`. A LAN address example is not a public Internet endpoint. Avoid exposed router port forwards to the local API.
@@ -42,7 +62,7 @@ Read [FTW Cloud and assistant access](references/assistant-connection.md) for gr
 
 ## Connect an AI assistant for readings or guided setup
 
-Use [FTW Cloud and assistant access](references/assistant-connection.md) to explain: owner enables intended FTW Cloud functionality on the home, connects the plugin through MCP with OAuth and approves its grant through the FTW **Settings → Access** flow (or currently supported app flow). The documented MCP endpoint is `https://cloud.ftw.energy/mcp`. The authentication page issues a short code; approval occurs inside FTW, **not in this chat**. Never ask for passwords, access tokens, QR images or approval codes in chat. Confirm effective scopes with `homes_list` when the user reports connection; explain when an operation requires more authorization.
+Use [FTW Cloud and assistant access](references/assistant-connection.md) to explain: owner enables intended FTW Cloud functionality on the home, connects the plugin through MCP with OAuth and approves its grant through the FTW **Settings → Access** flow (or currently supported app flow). The public MCP endpoint is `https://cloud.ftw.energy/mcp?profile=public`. The authentication page issues a short code; approval occurs inside FTW, **not in this chat**. Never ask for passwords, access tokens, QR images or approval codes in chat. Confirm effective scopes with `homes_list` when the user reports connection; explain when an operation requires more authorization.
 
 ## Boundaries
 

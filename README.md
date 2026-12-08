@@ -11,9 +11,9 @@ equipment health, and, only with your approval in FTW, runs short, bounded EV ch
 
 ## What it holds
 
-- One remote MCP server, `https://cloud.ftw.energy/mcp?profile=public` (FTW Cloud), with 27 named
-  tools. Sign-in is OAuth 2.1 with PKCE; the assistant registers itself (client ID metadata document
-  or dynamic client registration). No keys or secrets live in this plugin.
+- One remote MCP server at `https://cloud.ftw.energy/mcp?profile=public` (FTW Cloud). Sign-in uses
+  OAuth 2.1 with PKCE. The assistant registers itself through a client metadata document or
+  dynamic client registration. No keys or secrets live in this plugin.
 - Two skills:
   - `ftw-setup-guide`: install, migrate, commission and connect FTW, even before any home is
     connected.
@@ -42,8 +42,14 @@ assistant opens FTW Cloud's sign-in page; you then approve the assistant in FTW.
 | Cursor | From the Cursor Marketplace once listed. Until then, copy this repository to `~/.cursor/plugins/local/ftw` and reload the window, or add the address as an MCP server. |
 | Claude Code | `/plugin marketplace add srcfl/ftw-plugin`, then `/plugin install ftw@ftw`. Or `claude mcp add --transport http -s user ftw "https://cloud.ftw.energy/mcp?profile=public"` for the server alone. |
 | Claude (web, desktop, mobile) | Install FTW from the directory once Anthropic has listed it. Until then, Customize → Connectors → Add custom connector, with the address above and no client ID. |
-| ChatGPT | Install FTW from the plugin directory once OpenAI has listed it. Until then, add the address as a custom MCP server from the Plugins page (some workspaces need developer mode turned on first). |
+| ChatGPT | Follow [Connect ChatGPT to FTW](docs/chatgpt-home-assistant.md#connect-chatgpt-to-ftw) for the plugin, a custom connection, and missing tools. |
 | Codex | `codex plugin marketplace add srcfl/ftw-plugin`, then `codex plugin add ftw@ftw` (or `/plugins` inside Codex). Or `codex mcp add ftw --url "https://cloud.ftw.energy/mcp?profile=public"`, then `codex mcp login ftw`. |
+
+## Troubleshoot a Home Assistant charger
+
+If you use FTW in Home Assistant and the charger is missing or shows no readings, start with
+the assistant. [Connect ChatGPT and check a Home Assistant charger](docs/chatgpt-home-assistant.md)
+covers the owner approval, driver settings and the read-only test for a new Lua draft.
 
 ## Network and data
 

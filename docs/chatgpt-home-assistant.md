@@ -1,0 +1,78 @@
+# Connect ChatGPT and check a Home Assistant charger
+
+Open **FTW** from the Home Assistant sidebar. Use **Settings → Access**
+to check that FTW Cloud is on and to approve the assistant. The FTW
+screen inside Home Assistant uses your Home Assistant sign-in.
+
+## Connect ChatGPT to FTW
+
+Use the FTW plugin if it already shows the tools you need. If the
+plugin cannot check a driver draft, its approved tool list may still be
+older than FTW Cloud's. ChatGPT's plugin directory updates tool lists
+through review. The Home Assistant settings and a private report remain
+available while a tool is missing. [OpenAI's plugin update guide](https://developers.openai.com/plugins/deploy/submission#update-to-your-mcp-server)
+
+A workspace that allows custom MCP writes can scan the current public
+FTW tools directly. OpenAI documents full access on ChatGPT web for
+Business, Enterprise and Edu. Your workspace may require an admin or
+owner to add the connection. Pro custom connections use read and fetch
+permissions. [OpenAI's custom connection guide](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)
+
+1. In ChatGPT on the web, open **Plugins → + → Add custom MCP server**.
+   Name it **FTW**, enter `https://cloud.ftw.energy/mcp?profile=public` and
+   select **OAuth**. Select **Create as a plugin** and review the tools it
+   discovers. In the older settings screen, choose **Apps → Create → Scan
+   Tools**. For an existing custom connection, open it in **Plugins** and
+   select **Refresh**. If your workspace shares a fixed tool list, ask the
+   workspace admin to refresh and enable the new tools. [OpenAI's test and refresh guide](https://developers.openai.com/plugins/deploy/connect-chatgpt)
+2. Follow the sign-in page and approve the connection in FTW. When you
+   ask the assistant to change or diagnose setup, the assistant can ask
+   for separate access. Review that request in **Settings → Access** in
+   FTW. Keep passwords, approval codes and API keys out of the chat.
+3. Start a new chat, select **@FTW**, and write “My Zappi is in Home
+   Assistant. Check the MQTT settings and show what is missing before
+   making changes.” The assistant can check the grant and the saved
+   charger binding. When the scanned tools include `driver_lab`, it can
+   also prepare a Lua draft for you to review.
+
+## Check the Zappi MQTT settings
+
+1. Confirm that Home Assistant's myenergi integration shows the charger.
+   In FTW, open **Settings → Devices**, find **Charger (Home Assistant
+   MQTT)** under **Add from catalog**, and choose **Add selected**. If it
+   is missing, choose **Look for more drivers** to refresh the signed
+   catalogue. [Published driver catalogue](https://github.com/srcfl/device-drivers/releases/tag/drivers-stable)
+2. Open the added driver's settings. Enter the MQTT broker used by Home
+   Assistant and give FTW the same two topics as the automations. Use
+   **MQTT state topic** for readings (for example
+   `ftw/charger/zappi/state`) and **MQTT command topic** for commands
+   (for example `ftw/charger/zappi/command`). Use different topics.
+   **Home Assistant automation examples** in the driver settings links to
+   the two automations. [Zappi automation examples](https://github.com/srcfl/device-drivers/blob/main/docs/home-assistant-charger.md)
+3. Enter **Max current per phase (A)** using the limit set on your Zappi.
+   Set **Charging phases** for your installation. Enable **Start and
+   stop only** if the integration uses **Fast** and **Stopped**. FTW logs
+   the two topic fields and max current as `state_topic`, `command_topic`
+   and `max_a`. If your FTW screen lacks these fields, update **FTW (beta)**
+   in Home Assistant and open the driver again. Keep the broker login
+   in the FTW settings. [Driver and loadpoint settings](https://github.com/srcfl/device-drivers/blob/main/docs/home-assistant-charger.md#ftw)
+4. Check that the charging point uses the name of the driver you added,
+   then look for fresh readings from the state automation. A broker
+   connection alone does not establish that the driver receives charger
+   readings. In start and stop mode, follow the linked loadpoint example
+   for the configured current and phase count.
+
+## Test a driver draft or report a problem
+
+If the assistant prepares Lua, open **Settings → Devices → Assistant
+driver drafts**. Review the source and choose a configured MQTT device and
+its state topic. Select **Run read-only test**. FTW reads one fresh message
+and shows the readings and diagnostics produced by the draft. You can
+allow the assistant to repeat read tests for 15 minutes. A passing read
+test shows what the draft got from MQTT. Check actual charging separately
+after reviewing and commissioning the driver.
+
+The assistant can prepare a private report when its tool list includes
+`community_case`. Review the report in FTW and choose whether to send it.
+If FTW or the assistant is unavailable, you can file a private report and
+check its status with a private link. [FTW community portal](https://cloud.ftw.energy/community)
