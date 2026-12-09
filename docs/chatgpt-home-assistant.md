@@ -71,14 +71,18 @@ fix and works through it with you in the chat. It asks before each step:
 1. A read-only test reads the device once, for example one fresh message on
    the driver's MQTT state topic, and shows the readings, any Lua error and
    the draft's log lines.
-2. A trial runs the fix on the device for up to an hour. FTW puts the old
-   driver back when the time runs out or the box restarts.
+2. A trial runs the fix on the device for up to an hour, and the assistant
+   gets 3 hours of trials per device in any 24. FTW puts the old driver
+   back when the time runs out or the box restarts.
 3. Once the trial shows fresh readings, the assistant can keep the fix as
    the device's own driver. A kept driver can write to the device, so if
    the old driver could only read, you decide in FTW instead.
 
 The assistant can end a trial without asking. FTW cannot tell your yes from
-text a web page put in the chat, so check what the assistant does.
+text a web page put in the chat, so check what the assistant does. A trial
+runs with the device's real settings, and setup access also lets the
+assistant read backups that can hold passwords, so give it only to an
+assistant you trust.
 **Settings → Devices → Assistant driver drafts** shows each draft and any
 running trial with the time left; open a draft to read its source. Use
 **Revert now**, **Keep** or **Discard** there at any time. Fresh readings show that the
