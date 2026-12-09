@@ -49,7 +49,7 @@ assistant opens FTW Cloud's sign-in page; you then approve the assistant in FTW.
 
 If you use FTW in Home Assistant and the charger is missing or shows no readings, start with
 the assistant. [Connect ChatGPT and check a Home Assistant charger](docs/chatgpt-home-assistant.md)
-covers the owner approval, driver settings and the read-only test for a new Lua draft.
+covers the owner approval, driver settings and how the assistant tests and keeps a driver fix.
 
 ## Network and data
 

@@ -96,7 +96,9 @@ can select **Rescan** to request a scan now. The steps below record the package 
 points the terms at https://ftw.energy/plugin-terms (the old `/chatgpt-terms` page says the
 connection cannot save setup changes, which stopped being true), adds the FTW Cloud sentence to
 the long description and the skills' connection notes, and carries 1.3.1's install steps. The
-server offers the same 27 tools; their hints come from the live server, not the ZIP.
+server offered the same 27 tools; their hints come from the live server, not the ZIP. Since then
+it has added `box_add` (3 December), `driver_lab` and `community_case` (8 December), so a
+rescan now finds 30.
 
 Sources: [Upload and submit your plugin](https://developers.openai.com/plugins/deploy/submission),
 [Plugin submission errors](https://developers.openai.com/plugins/deploy/submission-errors),
@@ -117,7 +119,7 @@ Sources: [Upload and submit your plugin](https://developers.openai.com/plugins/d
 6. **MCP**: the server and its settings carry over. Select **Reconnect**. FTW Cloud's consent page
    opens; choose **I have an invitation code**, then in another tab sign in at
    https://review.ftw.energy, select **Create read-only invitation** and paste the code. Then
-   select **Rescan**. Expect 27 tools: 17 read-only and 10 writes, with the hints in ftw-cloud's
+   select **Rescan**. Expect 30 tools: 17 read-only and 13 writes, with the hints in ftw-cloud's
    `docs/public-plugin.md`.
 7. **Review details**: fill in the reviewer access below. Check that the imported test cases,
    demo recording and release notes are there.
@@ -226,7 +228,7 @@ The portal's **Test & launch** step asks you to confirm that you ran every tool 
 2. Connect. FTW Cloud's consent page names Claude as "A client FTW Cloud knows, from claude.ai".
    Choose **I have an invitation code**, create a read-only invitation at
    https://review.ftw.energy and paste the code.
-3. On the connector's page, **Tool permissions** should list 27 tools.
+3. On the connector's page, **Tool permissions** should list 30 tools.
 4. In a chat, turn FTW on (**+ → Connectors**) and run the example prompts. Then connect again
    with the charging invitation for `ev_charge_now`, `goal_request`, `car_goal_request` and
    `requests_list`, and with the setup home for the `setup_*` tools.
@@ -266,7 +268,7 @@ https://claude.ai/directory/manage → **Submit new** → **MCP connector** [S1]
 Description:
 
 ```text
-FTW helps compatible solar, batteries, meters and EV chargers work together through a local controller that the owner runs at home. The Setup Guide helps you install a box, choose supported equipment and commission it. After you start assistant setup on the box and approve separate setup and diagnostic access, Claude can guide the draft, validation, reviewed save and restart through named tools. With owner-approved access, the Energy Assistant explains power, battery and car state, history, plans and equipment health. Extra grants enable redacted logs, settings and bounded measurement evidence. Past power trends alone do not prove exact energy or savings. Short charging actions need a matching grant and your request. Lasting goals and car schedules wait for owner approval in FTW. The connection provides 27 named tools and no arbitrary API reader, backup export or SSH access. Core keeps final control and safety checks on the box. Assistant access needs FTW Cloud on the box. While it is on, FTW Cloud keeps a readable copy of the home's recent readings, and its terms include anonymous project statistics. Sourceful Labs AB publishes and maintains FTW. No purchases or payments.
+FTW helps compatible solar, batteries, meters and EV chargers work together through a local controller that the owner runs at home. The Setup Guide helps you install a box, choose supported equipment and commission it. After you start assistant setup on the box and approve separate setup and diagnostic access, Claude can guide the draft, validation, reviewed save and restart through named tools. With owner-approved access, the Energy Assistant explains power, battery and car state, history, plans and equipment health. Extra grants enable redacted logs, settings and bounded measurement evidence. Past power trends alone do not prove exact energy or savings. Short charging actions need a matching grant and your request. Lasting goals and car schedules wait for owner approval in FTW. The connection provides 30 named tools and no arbitrary API reader, backup export or SSH access. Core keeps final control and safety checks on the box. Assistant access needs FTW Cloud on the box. While it is on, FTW Cloud keeps a readable copy of the home's recent readings, and its terms include anonymous project statistics. Sourceful Labs AB publishes and maintains FTW. No purchases or payments.
 ```
 
 Primary use cases:
@@ -404,7 +406,7 @@ the terms and privacy links and the license.
 Field 10, Brief Description (597 characters):
 
 ```text
-FTW is Sourceful's open-source home energy software. It runs on the owner's computer at home and reads the meter, solar, battery and EV charger. This plugin connects the assistant to FTW through one remote MCP server (FTW Cloud, OAuth 2.1 with PKCE, 27 named tools) and two skills. It helps install and set up FTW, explains live energy, plans, history and equipment health, and, only with the owner's approval, runs short, bounded EV charging. Reads are the default; control, setup and diagnostics are separate grants. While FTW Cloud is on, it keeps a readable copy of the home's recent readings.
+FTW is Sourceful's open-source home energy software. It runs on the owner's computer at home and reads the meter, solar, battery and EV charger. This plugin connects the assistant to FTW through one remote MCP server (FTW Cloud, OAuth 2.1 with PKCE, 30 named tools) and two skills. It helps install and set up FTW, explains live energy, plans, history and equipment health, and, only with the owner's approval, runs short, bounded EV charging. Reads are the default; control, setup and diagnostics are separate grants. While FTW Cloud is on, it keeps a readable copy of the home's recent readings.
 ```
 
 Field 11, Testing Instructions (559 characters with the placeholders; keep the username and
@@ -516,7 +518,7 @@ Fredrik runs this before ticking field 12 of the xAI form:
    this computer (`cursor://anysphere.cursor-mcp/oauth/callback`).
 3. Pick "I have an invitation code", create a read-only invitation at https://review.ftw.energy
    (or approve your own box), and paste the code.
-4. Check that Cursor returns to the app and shows FTW as connected with 27 tools.
+4. Check that Cursor returns to the app and shows FTW as connected with 30 tools.
 5. In chat, ask "How is my home's energy right now?" and "Show today's plan". Check that `status`
    and `plan_get` answer without errors.
 6. Write the date, the Cursor version and the result here.

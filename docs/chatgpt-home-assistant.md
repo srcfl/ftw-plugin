@@ -34,7 +34,7 @@ permissions. [OpenAI's custom connection guide](https://help.openai.com/en/artic
    Assistant. Check the MQTT settings and show what is missing before
    making changes.” The assistant can check the grant and the saved
    charger binding. When the scanned tools include `driver_lab`, it can
-   also prepare a Lua draft for you to review.
+   also test and run a driver fix, after asking you.
 
 ## Check the Zappi MQTT settings
 
@@ -65,13 +65,28 @@ permissions. [OpenAI's custom connection guide](https://help.openai.com/en/artic
 
 ## Test a driver draft or report a problem
 
-If the assistant prepares Lua, open **Settings → Devices → Assistant
-driver drafts**. Review the source and choose a configured MQTT device and
-its state topic. Select **Run read-only test**. FTW reads one fresh message
-and shows the readings and diagnostics produced by the draft. You can
-allow the assistant to repeat read tests for 15 minutes. A passing read
-test shows what the draft got from MQTT. Check actual charging separately
-after reviewing and commissioning the driver.
+With `driver_lab` the assistant reads the Lua your device runs, writes a
+fix and works through it with you in the chat. It asks before each step:
+
+1. A read-only test reads the device once, for example one fresh message on
+   the driver's MQTT state topic, and shows the readings, any Lua error and
+   the draft's log lines.
+2. A trial runs the fix on the device for up to an hour, and the assistant
+   gets 3 hours of trials per device in any 24. FTW puts the old driver
+   back when the time runs out or the box restarts.
+3. Once the trial shows fresh readings, the assistant can keep the fix as
+   the device's own driver. A kept driver can write to the device, so if
+   the old driver could only read, you decide in FTW instead.
+
+The assistant can end a trial without asking. FTW cannot tell your yes from
+text a web page put in the chat, so check what the assistant does. A trial
+runs with the device's real settings, and setup access also lets the
+assistant read backups that can hold passwords, so give it only to an
+assistant you trust.
+**Settings → Devices → Assistant driver drafts** shows each draft and any
+running trial with the time left; open a draft to read its source. Use
+**Revert now**, **Keep** or **Discard** there at any time. Fresh readings show that the
+driver reads; check actual charging separately.
 
 The assistant can prepare a private report when its tool list includes
 `community_case`. Review the report in FTW and choose whether to send it.
