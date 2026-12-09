@@ -43,10 +43,12 @@ Read [FTW Cloud and assistant access](references/assistant-connection.md) for gr
   topics to the two Home Assistant automations. Use the actual charger limit
   and phase count. Check fresh state readings before testing control.
   [Home Assistant charger and Zappi examples](https://github.com/srcfl/device-drivers/blob/main/docs/home-assistant-charger.md)
-- If the user asks for a Lua draft and `driver_lab` is available, stage it
-  without secrets. The owner reviews the source in **Assistant driver drafts**
-  and chooses the configured MQTT device and state topic before the read-only
-  test. Describe the readings and diagnostics returned by the draft.
+- If a driver reads wrong and `driver_lab` is available, read the device's
+  Lua with `source`, stage a fix without secrets, then test it read-only,
+  run a short trial and keep it once it shows fresh readings. Ask the user
+  before each test, trial, keep, revert or save, and send `confirmed: true`
+  only after they agree. Follow the
+  [driver steps](../ftw-energy-assistant/references/diagnostics-runbook.md#fix-a-driver-with-driver_lab).
 - If the user wants a private report, use `community_case` when it is offered.
   The owner reviews and sends it from FTW. Offer the
   [FTW community portal](https://cloud.ftw.energy/community) if the box or tool

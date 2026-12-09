@@ -7,4 +7,40 @@
 5. For plans, use `plan_get` and `plan_explain`. A current plan does not prove what happened at an earlier incident.
 6. If the public tools cannot answer, state the missing evidence and guide the owner through a local check using docs for the running Core version. Request only a sanitized excerpt. Do not fetch exports, backups or credentials, change the server profile or invent an API reader.
 
+## Fix a driver with driver_lab
+
+`driver_lab` needs the setup grant. Ask the user before every step marked
+*ask*, say what it will do, and send `confirmed: true` only after they agree.
+
+1. `source` with the device name. Read the Lua, its `version` and `sha256`.
+2. Write the fix. Raise the version, for example `1.4.0-fix1`, and log one
+   line from `driver_init` with `host.log` so the trial shows that the new
+   code runs. Keep passwords, tokens and API keys out of Lua.
+3. `stage` with the complete source. Keep the returned `id` and `sha256`.
+4. *Ask*, then `test` with `id`, `sha256` and `device`. Modbus devices need
+   nothing more; MQTT needs one `topic` from the device's configuration;
+   HTTP takes up to eight `read_urls` on the device's hosts. A failed test
+   returns the Lua error and its `line`, and the draft's log lines. Fix and
+   stage again. `unsupported` means this device or box cannot run a
+   read-only test; go to the trial.
+5. *Ask*, then `trial` with `minutes` (1 to 60, default 10). The draft
+   replaces the device's driver until then; FTW puts the old one back when
+   time runs out or the box restarts. The draft may not reach more hosts or
+   ask for more permissions than the driver it replaces.
+6. `status` with the `id` every few seconds. `temporary_trial.state` moves
+   from `checking` to `running` to `observed` once the trial's own driver
+   sends fresh readings. Read `logs` and `last_error`. To try another fix,
+   stage it and start a new trial on the same device; it replaces yours.
+7. *Ask*, then `keep` while the trial is `observed`. The source becomes the
+   device's local driver and stays after a restart. Check with `source`.
+   If it does not work, *ask*, then `revert`.
+
+For a new driver ID, `save` adds the file as a local driver instead; the
+owner selects it when adding the device. The owner sees every draft and
+trial under **Settings → Devices → Assistant driver drafts** and can end,
+keep or discard it there. A `code` in a refusal says what went wrong:
+`needs_confirmation`, `busy`, `trial_not_observed`, `not_found`, `invalid`,
+`unsupported`, `access_ended` or `failed`. Kept Lua proves readings, not
+control: check control on the hardware separately.
+
 A useful report gives the version, incident time, expected and observed state, relevant readings and log evidence, gaps, and one next check. Distinguish a command accepted by software from a measured hardware response. Do not publish a report or send it elsewhere without the user's request.

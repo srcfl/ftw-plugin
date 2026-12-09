@@ -34,7 +34,7 @@ permissions. [OpenAI's custom connection guide](https://help.openai.com/en/artic
    Assistant. Check the MQTT settings and show what is missing before
    making changes.” The assistant can check the grant and the saved
    charger binding. When the scanned tools include `driver_lab`, it can
-   also prepare a Lua draft for you to review.
+   also test and run a driver fix, after asking you.
 
 ## Check the Zappi MQTT settings
 
@@ -65,13 +65,21 @@ permissions. [OpenAI's custom connection guide](https://help.openai.com/en/artic
 
 ## Test a driver draft or report a problem
 
-If the assistant prepares Lua, open **Settings → Devices → Assistant
-driver drafts**. Review the source and choose a configured MQTT device and
-its state topic. Select **Run read-only test**. FTW reads one fresh message
-and shows the readings and diagnostics produced by the draft. You can
-allow the assistant to repeat read tests for 15 minutes. A passing read
-test shows what the draft got from MQTT. Check actual charging separately
-after reviewing and commissioning the driver.
+With `driver_lab` the assistant reads the Lua your device runs, writes a
+fix and works through it with you in the chat. It asks before each step:
+
+1. A read-only test reads the device once, for example one fresh message on
+   the driver's MQTT state topic, and shows the readings, any Lua error and
+   the draft's log lines.
+2. A trial runs the fix on the device for up to an hour. FTW puts the old
+   driver back when the time runs out or the box restarts.
+3. Once the trial shows fresh readings, the assistant can keep the fix as
+   the device's own driver.
+
+**Settings → Devices → Assistant driver drafts** shows each draft, its
+source and any running trial with the time left. Use **Revert now**,
+**Keep** or **Discard** there at any time. Fresh readings show that the
+driver reads; check actual charging separately.
 
 The assistant can prepare a private report when its tool list includes
 `community_case`. Review the report in FTW and choose whether to send it.
