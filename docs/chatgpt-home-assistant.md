@@ -74,11 +74,14 @@ fix and works through it with you in the chat. It asks before each step:
 2. A trial runs the fix on the device for up to an hour. FTW puts the old
    driver back when the time runs out or the box restarts.
 3. Once the trial shows fresh readings, the assistant can keep the fix as
-   the device's own driver.
+   the device's own driver. A kept driver can write to the device, so if
+   the old driver could only read, you decide in FTW instead.
 
-**Settings → Devices → Assistant driver drafts** shows each draft, its
-source and any running trial with the time left. Use **Revert now**,
-**Keep** or **Discard** there at any time. Fresh readings show that the
+The assistant can end a trial without asking. FTW cannot tell your yes from
+text a web page put in the chat, so check what the assistant does.
+**Settings → Devices → Assistant driver drafts** shows each draft and any
+running trial with the time left; open a draft to read its source. Use
+**Revert now**, **Keep** or **Discard** there at any time. Fresh readings show that the
 driver reads; check actual charging separately.
 
 The assistant can prepare a private report when its tool list includes

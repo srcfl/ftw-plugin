@@ -46,8 +46,8 @@ Read [FTW Cloud and assistant access](references/assistant-connection.md) for gr
 - If a driver reads wrong and `driver_lab` is available, read the device's
   Lua with `source`, stage a fix without secrets, then test it read-only,
   run a short trial and keep it once it shows fresh readings. Ask the user
-  before each test, trial, keep, revert or save, and send `confirmed: true`
-  only after they agree. Follow the
+  before each test, trial, keep or save, and send `confirmed: true` only
+  after they agree; revert needs no yes. Follow the
   [driver steps](../ftw-energy-assistant/references/diagnostics-runbook.md#fix-a-driver-with-driver_lab).
 - If the user wants a private report, use `community_case` when it is offered.
   The owner reviews and sends it from FTW. Offer the
