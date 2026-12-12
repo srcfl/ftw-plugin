@@ -83,6 +83,12 @@ If your automation only starts and stops the charger, FTW needs room for
 the full step on every charging phase. Other loads can keep it waiting.
 A start request alone cannot tell you that the car is drawing power.
 
+On versions that offer **Check charging**, open **Settings → Chargers**
+and choose it under your charger. Compare what you asked for, what FTW
+sent and what the charger measured. You can review and copy the summary
+without sending it. If you ask your assistant for help, the live and
+health permissions let it explain common stops on supported boxes.
+
 If FTW proposes more power than its own limit when you add the charger,
 that is a setup error. Keep your site limits and driver in place.
 You can report the two values and the FTW version without sharing logs.
