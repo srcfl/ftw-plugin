@@ -7,11 +7,24 @@ screen inside Home Assistant uses your Home Assistant sign-in.
 ## Connect ChatGPT to FTW
 
 Open [FTW in the ChatGPT plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6ad607efca7881919ac6f370d834502f).
-The published plugin can prepare a driver draft and a private report on
-compatible FTW versions. ChatGPT's plugin directory updates tool lists
-through review. If a chat still shows an older tool list, start a new
-chat with **@FTW**. The Home Assistant settings and private report portal
-remain available if a tool is missing. [OpenAI's plugin update guide](https://developers.openai.com/plugins/deploy/submission#update-to-your-mcp-server)
+Try this question in a chat with **@FTW**.
+
+> Can you reach my FTW box and see my charger? Check why it stopped.
+> Tell me what you can read and what I can do next. Leave my settings alone.
+
+The assistant should tell you whether the box answered, when it last
+heard from the charger and which checks it could run. It may see the
+current power but lack access to settings. **Settings → Access** shows
+what you have allowed. You can also check the charger in FTW yourself.
+
+If you already see live readings, skip the custom connection steps.
+Go straight to [the charger settings](#check-the-zappi-mqtt-settings).
+
+## If ChatGPT cannot find FTW
+
+If a tool is missing, try a new chat with **@FTW**. ChatGPT's plugin
+directory updates tool lists through review.
+[OpenAI's plugin update guide](https://developers.openai.com/plugins/deploy/submission#update-to-your-mcp-server)
 
 A workspace that allows custom MCP writes can scan the current public
 FTW tools directly. OpenAI documents full access on ChatGPT web for
@@ -32,9 +45,10 @@ permissions. [OpenAI's custom connection guide](https://help.openai.com/en/artic
    FTW. Keep passwords, approval codes and API keys out of the chat.
 3. Start a new chat, select **@FTW**, and write “My Zappi is in Home
    Assistant. Check the MQTT settings and show what is missing before
-   making changes.” The assistant can check the grant and the saved
-   charger binding. When the scanned tools include `driver_lab`, it can
-   also test and run a driver fix, after asking you.
+   making changes.” The assistant can check access. It needs your permission
+   to read diagnostics to verify which device the charger uses. If you see
+   `driver_lab` in the tool list, the assistant can also test a driver fix
+   after asking you.
 
 ## Check the Zappi MQTT settings
 
@@ -60,8 +74,18 @@ permissions. [OpenAI's custom connection guide](https://help.openai.com/en/artic
 4. Check that the charging point uses the name of the driver you added,
    then look for fresh readings from the state automation. A broker
    connection alone does not establish that the driver receives charger
-   readings. In start and stop mode, follow the linked loadpoint example
-   for the configured current and phase count.
+   readings. In **Settings → Chargers**, check that FTW has selected the
+   right device before you add it. Keep the device if you see an error.
+
+## Why the charger can wait at 0 W
+
+If your automation only starts and stops the charger, FTW needs room for
+the full step on every charging phase. Other loads can keep it waiting.
+A start request alone cannot tell you that the car is drawing power.
+
+If FTW proposes more power than its own limit when you add the charger,
+that is a setup error. Keep your site limits and driver in place.
+You can report the two values and the FTW version without sharing logs.
 
 ## Test a driver draft or report a problem
 
@@ -88,7 +112,7 @@ running trial with the time left; open a draft to read its source. Use
 **Revert now**, **Keep** or **Discard** there at any time. Fresh readings show that the
 driver reads; check actual charging separately.
 
-The assistant can prepare a private report when its tool list includes
-`community_case`. Review the report in FTW and choose whether to send it.
-If FTW or the assistant is unavailable, you can file a private report and
-check its status with a private link. [FTW community portal](https://cloud.ftw.energy/community)
+Before sharing a report, check who will see it. Some versions of
+`community_case` create a **public GitHub issue**. Ask to see the full draft.
+Leave out names, addresses, raw logs and secrets. If you need a private
+report, stop unless the destination explicitly confirms it is private.
