@@ -34,6 +34,12 @@ Read [FTW Cloud and assistant access](references/assistant-connection.md) for gr
 
 ## Diagnose a charger through Home Assistant
 
+- For an existing home, [check what the assistant can read](../ftw-energy-assistant/references/diagnostics-runbook.md#check-a-charger)
+  before a setup request. A working connection can lack settings access.
+- If the automation can only start and stop, ask the owner to confirm
+  the actual current per phase and phase count. Let FTW suggest the
+  full step when available. Stop if that step exceeds the site limit.
+  Explain that other loads can delay charging even after a valid save.
 - On the box, check the selected charger driver and the saved charging point
   binding before drafting changes. With the setup and diagnostic grant, read
   `setup_schema`, `setup_status` and the binding in `measurement_diagnostics`.
@@ -49,10 +55,11 @@ Read [FTW Cloud and assistant access](references/assistant-connection.md) for gr
   before each test, trial, keep or save, and send `confirmed: true` only
   after they agree; revert needs no yes. Follow the
   [driver steps](../ftw-energy-assistant/references/diagnostics-runbook.md#fix-a-driver-with-driver_lab).
-- If the user wants a private report, use `community_case` when it is offered.
-  The owner reviews and sends it from FTW. Offer the
-  [FTW community portal](https://cloud.ftw.energy/community) if the box or tool
-  is unavailable.
+- Check the destination before offering a report. Versions of
+  `community_case` that create a public GitHub issue cannot take a private
+  report. Show the full draft and its audience. Remove personal data,
+  secrets and raw logs. Send only if the owner agrees to that exact draft
+  and audience. If either is unclear, stop before sending.
 
 ## Configure the home
 
