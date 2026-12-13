@@ -180,6 +180,11 @@ def main():
     reviewed = check_skills(pkg / "skills", None)
     if shared != reviewed:
         fail(f"skills differ: shared {shared}, ChatGPT package {reviewed}")
+    # One text: the package adds only each skill's agents/openai.yaml.
+    for p in sorted((ROOT / "skills").rglob("*")):
+        rel = p.relative_to(ROOT)
+        if p.is_file() and (not (pkg / rel).is_file() or (pkg / rel).read_bytes() != p.read_bytes()):
+            fail(f"openai/package/{rel}: differs from {rel}; copy it")
 
     # No secrets.
     for p in ROOT.rglob("*"):

@@ -42,7 +42,7 @@ A Raspberry Pi 3 or newer with Raspberry Pi OS Lite (64-bit), or Debian or Ubunt
 
 ## On the box's first page
 
-- To set up through the assistant: under **Get started**, choose **Set up with ChatGPT or Claude instead**, then **Start assistant setup**. Then follow the guided setup steps in the skill.
+- To set up through the assistant: under **Get started**, choose the link to set up with an AI assistant instead, then **Start assistant setup**. Then follow the guided setup steps in the skill.
 - Or choose **Get started**, finish the guide on the page, and connect the assistant later under **Settings → Access**.
 
 ## Step-by-step dialogue behavior
