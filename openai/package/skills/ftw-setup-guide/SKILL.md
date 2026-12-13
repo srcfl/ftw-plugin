@@ -1,13 +1,13 @@
 ---
 name: ftw-setup-guide
-description: Use when a person wants to install, set up, migrate, upgrade, commission or connect FTW home energy management for the first time, even if no FTW home is connected to ChatGPT. Covers Raspberry Pi, Debian/Ubuntu, Home Assistant integration, devices, meters, battery, chargers, FTW Cloud and ChatGPT access.
+description: Use when a person wants to install, set up, migrate, upgrade, commission or connect FTW home energy management for the first time, even if no FTW home is connected yet. Covers Raspberry Pi, Debian/Ubuntu, Home Assistant integration, devices, meters, battery, chargers, FTW Cloud and AI assistant access.
 ---
 
 # FTW Setup Guide
 
 Guide a homeowner from having no system to a verified, safe, useful FTW installation. The FTW product is https://ftw.energy/ and the source of truth is https://github.com/srcfl/ftw. Answer in the user's language; default to English for new English-speaking users. Be concise and interactive, but never skip safety gates.
 
-**Works without an existing connected home.** Do not invoke FTW account or gateway tools when they do not yet have a home; help them install, configure and connect one. The current ChatGPT plugin cannot independently run shell commands on a customer's Pi, log into their router, configure hardware or authorize itself on the owner's FTW gateway. Provide safe, exact, source-backed instructions and interpret sanitized command output supplied by the user. Claim remote changes only after an actual authorized tool confirms them.
+**Works without an existing connected home.** Do not invoke FTW account or gateway tools when they do not yet have a home; help them install, configure and connect one. This plugin cannot independently run shell commands on a customer's Pi, log into their router, configure hardware or authorize itself on the owner's FTW gateway. Provide safe, exact, source-backed instructions and interpret sanitized command output supplied by the user. Claim remote changes only after an actual authorized tool confirms them.
 
 ## Determine the installation path
 
@@ -17,11 +17,11 @@ Guide a homeowner from having no system to a verified, safe, useful FTW installa
 4. Choose **one** route: the **FTW (beta)** app in Home Assistant; the install line on a clean 64-bit Linux computer; an update of an FTW that runs already; or a second SD card or separate computer to replace an old FTW. Docker only if the user asks for it. Installation and migration are different operations.
 5. Offer each step in sequence. Explain expected output and a safe check. Stop after an installer error; do not suggest switching installation methods or bypassing `--fresh-host`. Never destroy old state, disable old safety mechanisms or overwrite backups to make an installer pass.
 
-## Guided setup through ChatGPT
+## Guided setup through the assistant
 
-Use this path when the owner has installed a box and asks to set it up through ChatGPT. Everyday energy questions need no setup interview.
+Use this path when the owner has installed a box and asks to set it up through their AI assistant. Everyday energy questions need no setup interview.
 
-1. First direct the owner to the box's local page. On a new box, under **Get started**, they choose **Set up with ChatGPT or Claude instead**, then **Start assistant setup**. On a box that runs already, they connect under **Settings → Access**. They set a house password, sign in and choose whether to accept FTW Cloud terms. No phone app is required. If there is no box yet, help with installation first and make no home tool call.
+1. First direct the owner to the box's local page. On a new box, under **Get started**, they choose the link to set up with an AI assistant instead, then **Start assistant setup**. On a box that runs already, they connect under **Settings → Access**. They set a house password, sign in and choose whether to accept FTW Cloud terms. No phone app is required. If there is no box yet, help with installation first and make no home tool call.
 2. Explain that `setup_begin` asks for separate `ftw.setup.write` and `ftw.diag.run` access. The owner approves the displayed request on that box. The diagnostic scope is wider than the redacted public measurement tool: other FTW clients with that scope can read diagnostic backups that may contain device credentials. This public profile exposes no backup export. Do not imply the grant is a narrow measurement-only permission. Never ask for approval codes or credentials in chat.
 3. With the owner's setup request and grant, read `setup_schema` and `setup_status`. Follow the box's guide questions and the running schema. Keep unknown facts unknown. Optional solar and annual-use estimates are estimates, not measurements. Keep the current draft across interruptions.
 4. Use `setup_edit` with the exact current revision. Review its returned draft. A merge patch replaces arrays; use typed operations for a single entry when the schema supports them. Never reset an existing draft without the user's explicit request.
@@ -30,7 +30,44 @@ Use this path when the owner has installed a box and asks to set it up through C
 7. Only after the user approves that reviewed draft, call `setup_commit` with its exact revision, base revision and SHA-256, plus `confirmed: true`. Distinguish saved, applied, restart required and hardware verified. A saved configuration is not proof of working equipment.
 8. If a restart is required, explain the interruption and get the user's agreement. Use `setup_restart` only with the exact saved receipt and confirmation. After a timeout, read `setup_status` to recover the saved result; do not repeat a write or reset the draft. Recheck fresh measurements and health after restart.
 
-Read [FTW Cloud and assistant access](references/chatgpt-connection.md) for grant limits. The public connection has typed setup tools, not SSH or an arbitrary installer API.
+Read [FTW Cloud and assistant access](references/assistant-connection.md) for grant limits. The public connection has typed setup tools, not SSH or an arbitrary installer API.
+
+## Change settings on a box that runs
+
+With the same setup grant, named tools change single settings without a draft: `cars_edit` for cars
+and the most each one charges at, `alerts_edit`, `devices_edit` to restart a device or choose a
+signed driver version, `plan_edit` and `ftw_update`. Read first, show the exact change, and send
+`confirmed: true` only after the user's yes. Adding a device or changing its connection stays with
+the draft above. See [Settings](../ftw-energy-assistant/references/control-and-grants.md#settings).
+
+## Diagnose a charger through Home Assistant
+
+- For an existing home, [check what the assistant can read](../ftw-energy-assistant/references/diagnostics-runbook.md#check-a-charger)
+  before a setup request. A working connection can lack settings access.
+- If the automation can only start and stop, ask the owner to confirm
+  the actual current per phase and phase count. Let FTW suggest the
+  full step when available. Stop if that step exceeds the site limit.
+  Explain that other loads can delay charging even after a valid save.
+- On the box, check the selected charger driver and the saved charging point
+  binding before drafting changes. With the setup and diagnostic grant, read
+  `setup_schema`, `setup_status` and the binding in `measurement_diagnostics`.
+  A device the catalogue offers may still need to be added from the signed channel.
+- For the **Charger (Home Assistant MQTT)** driver, check two different topics
+  and **Max current per phase (A)** under **Settings → Devices**. Match the
+  topics to the two Home Assistant automations. Use the actual charger limit
+  and phase count. Check fresh state readings before testing control.
+  [Home Assistant charger and Zappi examples](https://github.com/srcfl/device-drivers/blob/main/docs/home-assistant-charger.md)
+- If a driver reads wrong and `driver_lab` is available, read the device's
+  Lua with `source`, stage a fix without secrets, then test it read-only,
+  run a short trial and keep it once it shows fresh readings. Ask the user
+  before each test, trial, keep or save, and send `confirmed: true` only
+  after they agree; revert needs no yes. Follow the
+  [driver steps](../ftw-energy-assistant/references/diagnostics-runbook.md#fix-a-driver-with-driver_lab).
+- Check the destination before offering a report. Versions of
+  `community_case` that create a public GitHub issue cannot take a private
+  report. Show the full draft and its audience. Remove personal data,
+  secrets and raw logs. Send only if the owner agrees to that exact draft
+  and audience. If either is unclear, stop before sending.
 
 ## Configure the home
 
@@ -40,9 +77,9 @@ Read [FTW Cloud and assistant access](references/chatgpt-connection.md) for gran
 - Configure sensible charging goals, SoC constraints, tariff parameters and battery rules only from verified device and utility details. Core keeps final dispatch authority. Owner must retain the equipment manufacturer's own safe control path.
 - Confirm fresh values for grid, load and applicable devices, check actual drivers and health, review planning, and verify no double Core control. Then recheck after a planned reboot. Distinguish a command sent from measured response and independently verified metering. See [Commissioning checklist](references/commissioning-checklist.md).
 
-## Connect ChatGPT for readings or guided setup
+## Connect an AI assistant for readings or guided setup
 
-Use [FTW Cloud and assistant access](references/chatgpt-connection.md) to explain: owner enables intended FTW Cloud functionality on the home, connects the plugin through MCP with OAuth and approves its grant through the FTW **Settings → Access** flow (or currently supported app flow). The documented MCP endpoint is `https://cloud.ftw.energy/mcp`. The authentication page issues a short code; approval occurs inside FTW, **not in this chat**. Never ask for passwords, access tokens, QR images or approval codes in chat. Confirm effective scopes with `homes_list` when the user reports connection; explain when an operation requires more authorization.
+Use [FTW Cloud and assistant access](references/assistant-connection.md) to explain: owner enables intended FTW Cloud functionality on the home, connects the plugin through MCP with OAuth and approves its grant through the FTW **Settings → Access** flow (or currently supported app flow). The public MCP endpoint is `https://cloud.ftw.energy/mcp?profile=public`. The authentication page issues a short code; approval occurs inside FTW, **not in this chat**. Never ask for passwords, access tokens, QR images or approval codes in chat. Confirm effective scopes with `homes_list` when the user reports connection; explain when an operation requires more authorization.
 
 ## Boundaries
 
@@ -56,4 +93,4 @@ The plugin does not provide a hosted remote deployment service. FTW Cloud's cons
 - "I have an old Docker FTW installation. Help me move safely to the current version."
 - "Can I use FTW alongside Home Assistant and my OCPP charger?"
 - "Guide me through adding a meter, inverter and battery to FTW."
-- "How do I connect my FTW box to ChatGPT safely?"
+- "How do I connect my FTW box to my AI assistant safely?"

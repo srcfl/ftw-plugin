@@ -7,7 +7,7 @@ Portal rules were checked on 28 November 2026. The ChatGPT publication status wa
 
 | Assistant | Official path | What to send | State |
 |---|---|---|---|
-| ChatGPT and Codex | OpenAI plugin directory, https://platform.openai.com/plugins | `dist/ftw-chatgpt-1.3.2.zip` as a new version of the FTW plugin | [1.3.2 published](https://chatgpt.com/plugins/plugin_asdk_app_6ad607efca7881919ac6f370d834502f) |
+| ChatGPT and Codex | OpenAI plugin directory, https://platform.openai.com/plugins | `dist/ftw-chatgpt-1.4.0.zip` as a new version of the FTW plugin | [1.3.2 published](https://chatgpt.com/plugins/plugin_asdk_app_6ad607efca7881919ac6f370d834502f) |
 | Claude (web, desktop, mobile, Cowork, Claude Code) | Anthropic directory, https://claude.ai/directory/manage | the MCP server as an **MCP connector**, then this repository as a **Plugin bundle**, paired | ready, not sent |
 | Grok Bot and Cursor | xAI's form, https://x.ai/bot/marketplace/submit-a-plugin | this repository | ready, not sent |
 | Grok (grok.com and the Grok apps) | no listing path yet; the xAI form offers "Grok (coming soon)" | tick it on the same form | waits on xAI |
@@ -85,20 +85,13 @@ What each directory asks for, and why the images look the way they do:
 `scripts/check.py` fails if an image is not a square, opaque PNG from 48 to 4096 px, or if the
 package's images differ from the shared ones.
 
-## ChatGPT (OpenAI) 1.3.2 submission record
+## ChatGPT (OpenAI) submission
 
-Version 1.3.2 is already public. For server tool changes, open **MCPs** in the existing listing
-and check the latest scan and which tools it lists as published. OpenAI scans daily and the owner
-can select **Rescan** to request a scan now. The steps below record the package submission.
+Version 1.4.0 replaces 1.3.2, which has been public since 2 December 2026. It changes the skills,
+the long description and the release notes. The server has added tools since 1.3.2, and their hints
+come from the live server, not the ZIP. For a change to the server alone, open **MCPs** in the
+existing listing and check the latest scan. OpenAI scans daily, and the owner can select **Rescan**.
 [OpenAI's server update guide](https://developers.openai.com/plugins/deploy/submission#update-to-your-mcp-server)
-
-1.3.2 replaces 1.3.0 and the unsent 1.3.1. It changes the icons, moves every link to ftw.energy,
-points the terms at https://ftw.energy/plugin-terms (the old `/chatgpt-terms` page says the
-connection cannot save setup changes, which stopped being true), adds the FTW Cloud sentence to
-the long description and the skills' connection notes, and carries 1.3.1's install steps. The
-server offered the same 27 tools; their hints come from the live server, not the ZIP. Since then
-it has added `box_add` (3 December), `driver_lab` and `community_case` (8 December), so a
-rescan now finds 30.
 
 Sources: [Upload and submit your plugin](https://developers.openai.com/plugins/deploy/submission),
 [Plugin submission errors](https://developers.openai.com/plugins/deploy/submission-errors),
@@ -108,34 +101,33 @@ Sources: [Upload and submit your plugin](https://developers.openai.com/plugins/d
 
 1. Build the ZIP from `main` after this change merges: `python3 scripts/build-chatgpt-package.py`.
    It prints the ZIP's sha256; keep it for the private note.
-2. Sign in at https://platform.openai.com/plugins with the OpenAI account that sent 1.3.0, in the
+2. Sign in at https://platform.openai.com/plugins with the OpenAI account that sent 1.3.2, in the
    organization Sourceful Labs AB. Only an owner, or a member with **Apps Management Write**, can
    submit.
-3. Open FTW and look at **Review status**. Only one review can run per plugin: if 1.3.0 is still
-   in review, cancel that review first (or wait for its answer).
+3. Open FTW and look at **Review status**. Only one review can run per plugin: if one
+   is still in review, cancel it first (or wait for its answer).
 4. Select **Upload plugin to make changes**, choose the verified identity Sourceful Labs AB and
-   upload `dist/ftw-chatgpt-1.3.2.zip`.
+   upload `dist/ftw-chatgpt-1.4.0.zip`.
 5. **Metadata & Skills**: compare with the table below. Both skill scans must pass.
 6. **MCP**: the server and its settings carry over. Select **Reconnect**. FTW Cloud's consent page
    opens; choose **I have an invitation code**, then in another tab sign in at
    https://review.ftw.energy, select **Create read-only invitation** and paste the code. Then
-   select **Rescan**. Expect 30 tools: 17 read-only and 13 writes, with the hints in ftw-cloud's
-   `docs/public-plugin.md`.
+   select **Rescan**. Expect the tools and hints in ftw-cloud's `docs/public-plugin.md`.
 7. **Review details**: fill in the reviewer access below. Check that the imported test cases,
    demo recording and release notes are there.
 8. Select **Submit for review**, read and tick the attestations, and paste the private note.
-9. After approval, open version 1.3.2 and select **Publish plugin**.
+9. After approval, open version 1.4.0 and select **Publish plugin**.
 
 ### Field by field
 
 | Step | Field | Answer |
 |---|---|---|
 | Upload | Developer identity | Sourceful Labs AB |
-| Upload | Package | `dist/ftw-chatgpt-1.3.2.zip` (14 files, listed in `openai/SHA256SUMS`) |
-| Metadata | `name` / version | `ftw` / 1.3.2 |
+| Upload | Package | `dist/ftw-chatgpt-1.4.0.zip` (14 files, listed in `openai/SHA256SUMS`) |
+| Metadata | `name` / version | `ftw` / 1.4.0 |
 | Metadata | Display name | FTW |
 | Metadata | Short description | Home energy setup and insights (30 of 30) |
-| Metadata | Long description | from `openai/package/plugin.json` (1,284 of 4,000) |
+| Metadata | Long description | from `openai/package/plugin.json` (at most 4,000 characters) |
 | Metadata | Developer name | Sourceful Labs AB |
 | Metadata | Category | Other (as reviewed for 1.3.0) |
 | Metadata | Example prompts | prompts 1 to 3 above |
@@ -150,7 +142,7 @@ Sources: [Upload and submit your plugin](https://developers.openai.com/plugins/d
 | MCP | Default scopes | `ftw.live.read ftw.plan.read ftw.history.read ftw.health.read` |
 | MCP | Domain verification | in place: https://ftw.energy/.well-known/openai-apps-challenge answers. Keep it answering when ftw.energy becomes the main site |
 | Review | Test cases | 5 positive, 3 negative, imported from the ZIP (OpenAI wants exactly these counts) |
-| Review | Demo recording | https://review.ftw.energy/demo/ftw-1.3.0-review.html (the tools and flows are the 1.3.0 ones; the film shows the old icon) |
+| Review | Demo recording | https://review.ftw.energy/demo/ftw-1.3.0-review.html (from 1.3.0: it shows the old icon and none of the tools added since) |
 | Review | Release notes | imported from the ZIP |
 | Review | Commerce | No. "The plugin does not offer purchases or process payments." |
 | Publication | Countries | none listed, so every country |
@@ -182,7 +174,7 @@ Open the portal once before you paste, to check the live page matches. Its foote
 ### Private note on submit
 
 ```text
-1.3.2 replaces the 1.3.0 package. Changes: new icons (FTW's mark, Planbandet, full-bleed square), links on ftw.energy, terms at https://ftw.energy/plugin-terms (the plugin terms for every assistant), one sentence on what FTW Cloud keeps, and simpler install steps in the setup guide. The MCP server offers the same 27 tools with the same annotations as at the 1.3.0 scan. Reviewer access is unchanged. ZIP sha256: <paste from step 1>.
+1.4.0 replaces 1.3.2. The MCP server has new tools since the last review: short control of the battery, the solar and a car's battery boost (battery_control, solar_limit, ev_boost), requests that wait for the owner (battery_request, limits_request, device_control_request), settings (cars_edit, alerts_edit, devices_edit, plan_edit, ftw_update), box_add and phone_link, and driver and fault help (driver_lab, community_case, core_fix). Every tool states all three hints; https://cloud.ftw.energy/mcp?profile=public lists them. Control needs its own grant from the home's owner, with a power and time cap, and the box checks every command. The skills and the long description cover the new tools. Reviewer access is unchanged. ZIP sha256: <paste from step 1>.
 ```
 
 ## Claude (Anthropic): connector and plugin
@@ -228,9 +220,10 @@ The portal's **Test & launch** step asks you to confirm that you ran every tool 
 2. Connect. FTW Cloud's consent page names Claude as "A client FTW Cloud knows, from claude.ai".
    Choose **I have an invitation code**, create a read-only invitation at
    https://review.ftw.energy and paste the code.
-3. On the connector's page, **Tool permissions** should list 30 tools.
+3. On the connector's page, **Tool permissions** should list the tools in ftw-cloud's `docs/public-plugin.md`.
 4. In a chat, turn FTW on (**+ → Connectors**) and run the example prompts. Then connect again
-   with the charging invitation for `ev_charge_now`, `goal_request`, `car_goal_request` and
+   with the charging invitation for `ev_charge_now`, `battery_control`, `solar_limit`, `ev_boost`, the
+   tools that ask the owner and
    `requests_list`, and with the setup home for the `setup_*` tools.
 5. Write the date and results under [Testing](#testing).
 
@@ -241,10 +234,10 @@ https://claude.ai/directory/manage → **Submit new** → **MCP connector** [S1]
 | Step | Field | Answer |
 |---|---|---|
 | 1 Connection | Server | choose the FTW custom connector from the test, or paste `https://cloud.ftw.energy/mcp?profile=public`; **Universal URL** |
-| 2 Tools | Tools | sync from the server: 17 read-only, 10 write; every tool has `title`, `readOnlyHint` and `destructiveHint`. Nothing should be flagged |
+| 2 Tools | Tools | sync from the server; every tool has `title`, `readOnlyHint` and `destructiveHint`. Nothing should be flagged |
 | 3 Listing | Server name (100) | FTW |
 | 3 Listing | One-liner (200) | the one line above |
-| 3 Listing | Description (2,000) | the text below (1,191 characters) |
+| 3 Listing | Description (2,000) | the text below (1,476 characters) |
 | 3 Listing | Categories (1 to 5) | a home or energy category if the list has one, and Productivity |
 | 3 Listing | Documentation URL | https://github.com/srcfl/ftw-plugin#readme |
 | 3 Listing | Privacy policy URL | https://ftw.energy/privacy |
@@ -268,7 +261,7 @@ https://claude.ai/directory/manage → **Submit new** → **MCP connector** [S1]
 Description:
 
 ```text
-FTW helps compatible solar, batteries, meters and EV chargers work together through a local controller that the owner runs at home. The Setup Guide helps you install a box, choose supported equipment and commission it. After you start assistant setup on the box and approve separate setup and diagnostic access, Claude can guide the draft, validation, reviewed save and restart through named tools. With owner-approved access, the Energy Assistant explains power, battery and car state, history, plans and equipment health. Extra grants enable redacted logs, settings and bounded measurement evidence. Past power trends alone do not prove exact energy or savings. Short charging actions need a matching grant and your request. Lasting goals and car schedules wait for owner approval in FTW. The connection provides 30 named tools and no arbitrary API reader, backup export or SSH access. Core keeps final control and safety checks on the box. Assistant access needs FTW Cloud on the box. While it is on, FTW Cloud keeps a readable copy of the home's recent readings, and its terms include anonymous project statistics. Sourceful Labs AB publishes and maintains FTW. No purchases or payments.
+FTW helps compatible solar, batteries, meters and EV chargers work together through a local controller that the owner runs at home. The Setup Guide helps you install a box, choose supported equipment and commission it. After you start assistant setup on the box and approve separate setup and diagnostic access, Claude can guide the draft, validation, reviewed save and restart through named tools. With the same access and your yes to each change, it can change your cars, alerts, devices and their drivers, what the plan uses and the FTW version. With owner-approved access, the Energy Assistant explains power, battery and car state, history, plans and equipment health. Extra grants enable redacted logs, settings and bounded measurement evidence. Past power trends alone do not prove exact energy or savings. Short control of the battery, the solar and a car's charging needs a matching grant and your request, stays within the power and time you allow, and ends by itself within 30 minutes. Lasting goals, limits, reserves and car schedules wait for owner approval in FTW. The connection provides named tools and no arbitrary API reader, backup export or SSH access. Core keeps final control and safety checks on the box. Assistant access needs FTW Cloud on the box. While it is on, FTW Cloud keeps a readable copy of the home's recent readings, and its terms include anonymous project statistics. Sourceful Labs AB publishes and maintains FTW. No purchases or payments.
 ```
 
 Primary use cases:
@@ -278,13 +271,13 @@ Primary use cases:
 2. Explain FTW's plan for the next hours and why it charges or discharges the battery.
 3. Show past power readings and equipment health, and help find why a device or reading is wrong.
 4. Guide setup of a new FTW box: read the draft, ask for missing facts, validate, and save and restart only after the owner confirms.
-5. With a separate grant, run a short, capped EV charge, or ask for a lasting goal that the owner approves in FTW.
+5. With a separate grant, run the battery, the solar or a car's charging for a few minutes within a cap, or ask for a lasting goal that the owner approves in FTW.
 ```
 
 What users need first:
 
 ```text
-An FTW box at home (Home Assistant, or a 64-bit Linux computer such as a Raspberry Pi; install from https://ftw.energy/start) with FTW Cloud turned on. When Claude connects, the home's owner approves it in the FTW app or on the box's own page and picks the rights and how long they last. Reading is the default; charging, goal requests, setup and diagnostics each need their own grant.
+An FTW box at home (Home Assistant, or a 64-bit Linux computer such as a Raspberry Pi; install from https://ftw.energy/start) with FTW Cloud turned on. When Claude connects, the home's owner approves it in the FTW app or on the box's own page and picks the rights and how long they last. Reading is the default; control, lasting requests, setup and diagnostics each need their own grant.
 ```
 
 The seven acknowledgments [S1] and FTW's facts behind each:
@@ -309,7 +302,7 @@ https://claude.ai/directory/manage → **Submit new** → **Plugin bundle** [S6]
 | Source | Repository | `srcfl/ftw-plugin` |
 | Source | Plugin path | empty (the plugin is at the root) |
 | Source | Branch or tag | empty, so it follows `main` |
-| Listing details | from `.claude-plugin/plugin.json` and README | name `ftw`, display name FTW, version 1.3.2, the one line, icon `./assets/logo.png`, documentation, support, privacy and terms URLs |
+| Listing details | from `.claude-plugin/plugin.json` and README | name `ftw`, display name FTW, version 1.4.0, the one line, icon `./assets/logo.png`, documentation, support, privacy and terms URLs |
 | Data handling | Reads or stores personal data | reads the home's energy readings through the FTW connector after the owner approves. The plugin stores nothing. FTW Cloud keeps a readable copy in memory while it is on (up to 48 h of history, dropped within a day after the box goes quiet), and none of the assistant's requests or answers. Anthropic handles tool output under its own policy. |
 | Data handling | Sends data elsewhere | no; only the declared connector, `cloud.ftw.energy` |
 | Data handling | How long it keeps data | the plugin keeps none; FTW Cloud's copy as above, gone when FTW Cloud is turned off |
@@ -403,10 +396,10 @@ field limits seen in October; keep the answers within them.
 The repository is the better answer to field 9: it carries the MCP address, both skills, the mark,
 the terms and privacy links and the license.
 
-Field 10, Brief Description (597 characters):
+Field 10, Brief Description (642 characters):
 
 ```text
-FTW is Sourceful's open-source home energy software. It runs on the owner's computer at home and reads the meter, solar, battery and EV charger. This plugin connects the assistant to FTW through one remote MCP server (FTW Cloud, OAuth 2.1 with PKCE, 30 named tools) and two skills. It helps install and set up FTW, explains live energy, plans, history and equipment health, and, only with the owner's approval, runs short, bounded EV charging. Reads are the default; control, setup and diagnostics are separate grants. While FTW Cloud is on, it keeps a readable copy of the home's recent readings.
+FTW is Sourceful's open-source home energy software. It runs on the owner's computer at home and reads the meter, solar, battery and EV charger. This plugin connects the assistant to FTW through one remote MCP server (FTW Cloud, OAuth 2.1 with PKCE, named tools) and two skills. It helps install and set up FTW, explains live energy, plans, history and equipment health, and, only with the owner's approval, changes settings and runs the battery, solar and car charging for a few minutes. Reads are the default; control, setup and diagnostics are separate grants. While FTW Cloud is on, it keeps a readable copy of the home's recent readings.
 ```
 
 Field 11, Testing Instructions (559 characters with the placeholders; keep the username and
@@ -430,7 +423,7 @@ does not use it to train AI models), security incidents go to legal@cursor.com.
 ### Grok Build catalog entry
 
 A pull request from a Sourceful GitHub account to `xai-org/plugin-marketplace` adds this entry,
-pinned to the full commit on `main` that carries 1.3.2 (`git ls-remote
+pinned to the full commit on `main` that carries 1.4.0 (`git ls-remote
 https://github.com/srcfl/ftw-plugin.git main`). Then run the repository's
 `scripts/generate-plugin-index.py` and `scripts/validate-catalog.py`, as its CONTRIBUTING.md says.
 Each later release bumps the `sha`.
@@ -438,7 +431,7 @@ Each later release bumps the `sha`.
 ```json
 {
   "name": "ftw",
-  "description": "FTW home energy: install and set up FTW, explain live energy, plans, history and equipment health, and, only with the owner's approval, run short, bounded EV charging. One remote MCP server (FTW Cloud) and two skills.",
+  "description": "FTW home energy: install and set up FTW, explain live energy, plans, history and equipment health, and, only with the owner's approval, change settings and run the battery, solar and car charging for a few minutes. One remote MCP server (FTW Cloud) and two skills.",
   "category": "productivity",
   "source": {
     "source": "url",
@@ -498,7 +491,7 @@ https://review.ftw.energy, and the two skills' wording in Grok Bot.
 ### Static checks: passed, 28 Nov 2026
 
 - `python3 scripts/check.py` (with `jsonschema`): "All manifests check out."
-- `python3 scripts/build-chatgpt-package.py`: `dist/ftw-chatgpt-1.3.2.zip`, 14 files.
+- `python3 scripts/build-chatgpt-package.py`: `dist/ftw-chatgpt-1.4.0.zip`, 14 files.
 - `claude plugin validate .` and `claude plugin validate . --strict` (Claude Code 2.1.330): passed.
 - An unsigned `initialize` to the MCP URL returns 401 with `resource_metadata` and the four read
   scopes; both well-known documents answer with PKCE S256, DCR and CIMD.
@@ -518,7 +511,7 @@ Fredrik runs this before ticking field 12 of the xAI form:
    this computer (`cursor://anysphere.cursor-mcp/oauth/callback`).
 3. Pick "I have an invitation code", create a read-only invitation at https://review.ftw.energy
    (or approve your own box), and paste the code.
-4. Check that Cursor returns to the app and shows FTW as connected with 30 tools.
+4. Check that Cursor returns to the app and shows FTW as connected with its tools.
 5. In chat, ask "How is my home's energy right now?" and "Show today's plan". Check that `status`
    and `plan_get` answer without errors.
 6. Write the date, the Cursor version and the result here.

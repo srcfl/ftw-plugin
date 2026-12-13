@@ -32,6 +32,14 @@ Use this path when the owner has installed a box and asks to set it up through t
 
 Read [FTW Cloud and assistant access](references/assistant-connection.md) for grant limits. The public connection has typed setup tools, not SSH or an arbitrary installer API.
 
+## Change settings on a box that runs
+
+With the same setup grant, named tools change single settings without a draft: `cars_edit` for cars
+and the most each one charges at, `alerts_edit`, `devices_edit` to restart a device or choose a
+signed driver version, `plan_edit` and `ftw_update`. Read first, show the exact change, and send
+`confirmed: true` only after the user's yes. Adding a device or changing its connection stays with
+the draft above. See [Settings](../ftw-energy-assistant/references/control-and-grants.md#settings).
+
 ## Diagnose a charger through Home Assistant
 
 - For an existing home, [check what the assistant can read](../ftw-energy-assistant/references/diagnostics-runbook.md#check-a-charger)

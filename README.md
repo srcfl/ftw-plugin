@@ -7,7 +7,8 @@ source is at [srcfl/ftw](https://github.com/srcfl/ftw).
 
 This plugin connects an AI assistant to FTW: ChatGPT, Codex, Claude, Claude Code, Grok, Grok Bot
 and Cursor. It helps you install and set up FTW, explains your home's energy flow, plans, history and
-equipment health, and, only with your approval in FTW, runs short, bounded EV charging.
+equipment health. Only with your approval in FTW it changes settings, runs the battery, the solar and
+the car charger for a few minutes, and asks you for lasting changes.
 
 ## What it holds
 
@@ -18,15 +19,16 @@ equipment health, and, only with your approval in FTW, runs short, bounded EV ch
   - `ftw-setup-guide`: install, migrate, commission and connect FTW, even before any home is
     connected.
   - `ftw-energy-assistant`: read live energy, plans, history and health; diagnose problems;
-    bounded charging and owner-approved goal requests; and the safety limits that apply.
+    short control of battery, solar and charging; settings; requests the owner approves; and the
+    safety limits that apply.
 - FTW's mark, Planbandet (the word FTW over a band of the next twelve hours), in `assets/`.
 
 ## How access works
 
 Nothing reaches the assistant until the home's owner approves it in FTW, on the box's own page or in
 the FTW app. Default access is four read scopes (live, plan, history, health). Control, setup and
-diagnostics are separate grants with their own limits and expiry. Lasting changes, such as a new
-charging goal, wait for the owner to confirm in FTW. The owner can end access in FTW at any time.
+diagnostics are separate grants with their own limits and expiry. Lasting control, such as a new
+charging goal or power limit, waits for the owner to confirm in FTW. The owner can end access in FTW at any time.
 The public connection has no arbitrary API reader, backup export or SSH access, and cannot return
 tokens or signing keys. Core on the box keeps final control and its safety checks.
 
